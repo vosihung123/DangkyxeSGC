@@ -110,6 +110,41 @@
         }
         .ticket-notch-left { left: -11px; }
         .ticket-notch-right { right: -11px; }
+
+        /* Responsive refinement: desktop density + mobile touch ergonomics */
+        html { scroll-behavior: smooth; }
+        button, a, input, select, textarea { touch-action: manipulation; }
+        button { -webkit-tap-highlight-color: transparent; }
+        input, select, textarea { min-width: 0; }
+        @media (max-width: 767px) {
+            body { font-size: 14px; }
+            header nav { gap: .5rem !important; padding-bottom: 1px; scrollbar-width: none; }
+            header nav::-webkit-scrollbar { display: none; }
+            header nav button { min-height: 48px; padding: .7rem .75rem !important; font-size: 11px !important; white-space: nowrap; }
+            main { padding-left: .75rem !important; padding-right: .75rem !important; padding-top: 1rem !important; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important; gap: 1rem !important; }
+            main section { min-width: 0; }
+            main .rounded-2xl { scroll-margin-top: 1rem; }
+            main input:not([type=checkbox]):not([type=radio]), main select, main textarea,
+            #accessGate input, #accessGate select, #accessGate textarea { font-size: 16px !important; }
+            main button, #accessGate button { min-height: 42px; }
+            #toastContainer { left: .75rem !important; right: .75rem !important; bottom: calc(.75rem + env(safe-area-inset-bottom)) !important; max-width: none !important; }
+            #toastContainer > div { width: 100%; }
+            .custom-scrollbar { -webkit-overflow-scrolling: touch; }
+            table { min-width: 720px; }
+            #bookingsCardsContainer, #approveCardsList { grid-template-columns: minmax(0, 1fr) !important; }
+            .ticket-notch-left, .ticket-notch-right { width: 18px; height: 18px; }
+        }
+        @media (min-width: 768px) and (max-width: 1199px) {
+            main { padding-left: 1.25rem; padding-right: 1.25rem; }
+            header nav { gap: 1.25rem !important; }
+        }
+        @media (min-width: 1200px) {
+            main { padding-top: 1.75rem; padding-bottom: 2rem; }
+            main section { min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9E1422] selection:text-white">
@@ -211,7 +246,7 @@
                     <button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
                         class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/12 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
                         <i data-lucide="user-check" class="w-4 h-4 text-[#F5C542]"></i>
-                        <span id="headerAdminStatusText" class="hidden sm:inline">Trưởng phòng</span>
+                        <span id="headerAdminStatusText" class="hidden sm:inline">Đăng xuất</span>
                     </button>
 
                     <!-- Badge ngôn ngữ VN-VI giống Sun Phú Quốc Airways -->
@@ -1129,6 +1164,34 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- MODAL 3B: GIÁM SÁT HỦY YÊU CẦU ĐĂNG KÝ XE                -->
+    <!-- ========================================================= -->
+    <div id="supervisorCancelModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
+            <div class="px-5 py-4 bg-[#9E1422] text-white flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base">Hủy Yêu Cầu Đăng Ký Xe</h3>
+                <button type="button" onclick="closeSupervisorCancelModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="supervisorCancelForm" class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">
+                    Khi xác nhận hủy, phiếu sẽ chuyển sang trạng thái <strong>Đã hủy</strong> (vẫn lưu lịch sử) và các khung giờ đã đặt sẽ tự động <strong>mở khóa</strong> cho người khác đăng ký.
+                </p>
+                <div>
+                    <label for="supervisorCancelReasonInput" class="block text-xs font-bold text-[#111827] mb-1">Lý do hủy yêu cầu *</label>
+                    <textarea id="supervisorCancelReasonInput" rows="3" required placeholder="VD: Thay đổi kế hoạch thi công / Hoãn vận chuyển vật tư..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#9E1422]"></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeSupervisorCancelModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Đóng</button>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl btn-spa-primary text-xs font-bold cursor-pointer">Xác Nhận Hủy Phiếu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- MODAL 4: ĐỔI MẬT KHẨU TRƯỞNG PHÒNG                        -->
     <!-- ========================================================= -->
     <div id="changePwdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1280,6 +1343,7 @@
             approveFilter: 'pending',
             activeDetailId: null,
             activeRejectId: null,
+            activeSupervisorCancelId: null,
             activePassId: null,
             isCloudConnected: false
         };
@@ -1461,6 +1525,45 @@
             }
         }
 
+        // Bỏ qua dữ liệu ở lần đồng bộ đầu tiên để không báo nhầm các phiếu cũ.
+        let hasReceivedInitialCloudPayload = false;
+
+        function notifyManagerNewBooking(booking) {
+            const user = getActiveUser();
+            if (!user || user.role !== 'manager') return;
+            const vehicle = getVehicleById(booking.vehicleId) || {};
+            const title = 'SGC Fleet: Có yêu cầu đăng ký xe mới';
+            const message = `${booking.requester || 'Giám sát'} • ${vehicle.name || 'Phương tiện'} • ${formatDisplayDate(booking.date)} • ${getSlotRangeText(booking.slots)}. Vui lòng kiểm tra và phê duyệt.`;
+            showToast(message, 'warning');
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    const n = new Notification(title, { body: message, tag: `sgc-new-request-${booking.id}`, icon: 'https://cdn-icons-png.flaticon.com/512/744/744465.png' });
+                    n.onclick = () => { window.focus(); switchMainTab('approve'); n.close(); };
+                } catch (e) { /* Trình duyệt không hỗ trợ thông báo hệ thống */ }
+            }
+        }
+
+        function notifySupervisorApproval(booking) {
+            const user = getActiveUser();
+            if (!user || user.role !== 'supervisor' || booking.requesterUserId !== user.id) return;
+            const vehicle = getVehicleById(booking.vehicleId) || {};
+            const title = 'SGC Fleet: Yêu cầu xe đã được duyệt';
+            const message = `${vehicle.name || 'Phương tiện'} • ${formatDisplayDate(booking.date)} • ${getSlotRangeText(booking.slots)}. Mã lệnh: ${booking.dispatchCode || booking.id}`;
+            showToast(message, 'success');
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    const n = new Notification(title, { body: message, tag: `sgc-approval-${booking.id}`, icon: 'https://cdn-icons-png.flaticon.com/512/744/744465.png' });
+                    n.onclick = () => { window.focus(); switchMainTab('list'); n.close(); };
+                } catch (e) { /* Trình duyệt không hỗ trợ thông báo nền */ }
+            }
+        }
+
+        function requestBrowserNotificationPermission() {
+            if (!('Notification' in window) || Notification.permission !== 'default') return;
+            // Chỉ xin quyền sau thao tác đăng nhập chủ động của người dùng.
+            Notification.requestPermission().catch(() => {});
+        }
+
         function applyCloudPayload(data) {
             if (!data || typeof data !== 'object') return false;
             let changed = false;
@@ -1477,6 +1580,16 @@
                     ? data.bookings.filter(Boolean)
                     : Object.values(data.bookings || {}).filter(Boolean);
                 if (JSON.stringify(state.bookings) !== JSON.stringify(normalized)) {
+                    const previousById = new Map(state.bookings.map(b => [b.id, b]));
+                    normalized.forEach(next => {
+                        const previous = previousById.get(next.id);
+                        if (previous && previous.status === 'pending' && next.status === 'approved') {
+                            notifySupervisorApproval(next);
+                        }
+                        if (hasReceivedInitialCloudPayload && !previous && next.status === 'pending') {
+                            notifyManagerNewBooking(next);
+                        }
+                    });
                     state.bookings = normalized;
                     changed = true;
                 }
@@ -1485,6 +1598,8 @@
             if (data.managerPassword && data.managerPassword !== state.managerPassword) { state.managerPassword = data.managerPassword; changed = true; }
             else if (data.adminPassword && data.adminPassword !== state.managerPassword) { state.managerPassword = data.adminPassword; changed = true; }
             if (Array.isArray(data.auditLogs) && JSON.stringify(state.auditLogs) !== JSON.stringify(data.auditLogs)) { state.auditLogs = data.auditLogs; changed = true; }
+            if (Array.isArray(data.supervisorUsers) && JSON.stringify(state.supervisorUsers) !== JSON.stringify(data.supervisorUsers)) { state.supervisorUsers = data.supervisorUsers; changed = true; }
+            hasReceivedInitialCloudPayload = true;
             saveToLocalCache();
             return changed;
         }
@@ -1927,7 +2042,7 @@
 
             const adminStatusTxt = document.getElementById('headerAdminStatusText');
             if (adminStatusTxt) {
-                adminStatusTxt.textContent = isAdminUnlocked() ? 'Trưởng phòng (Đã mở)' : 'Trưởng phòng';
+                adminStatusTxt.textContent = getActiveUser() ? 'Đăng xuất' : 'Đăng nhập';
             }
         }
 
@@ -2091,6 +2206,16 @@
             renderDriverScheduleTab();
         }
 
+        function isOwnSupervisorBooking(b, user) {
+            if (!b || !user || user.role !== 'supervisor') return false;
+            if (b.requesterUserId && b.requesterUserId === user.id) return true;
+            const uPhone = normalizePhone(user.phone || '');
+            const bPhone = normalizePhone(b.requesterPhone || '');
+            if (uPhone && bPhone && uPhone === bPhone) return true;
+            if (!b.requesterUserId && user.name && b.requester && b.requester.trim().toLowerCase() === user.name.trim().toLowerCase()) return true;
+            return false;
+        }
+
         function getFilteredBookings() {
             const monthVal = document.getElementById('filterListMonth').value;
             const statusVal = getActiveUser()?.role === 'driver' ? 'approved' : document.getElementById('filterListStatus').value;
@@ -2100,7 +2225,7 @@
             return state.bookings
                 .filter(b => {
                     if (activeUser?.role === 'driver' && b.status !== 'approved') return false;
-                    if (activeUser?.role === 'supervisor' && b.requesterUserId !== activeUser.id) return false;
+                    if (activeUser?.role === 'supervisor' && !isOwnSupervisorBooking(b, activeUser)) return false;
                     if (monthVal && !b.date.startsWith(monthVal)) return false;
                     if (state.driverFilterVehicle !== 'all' && b.vehicleId !== state.driverFilterVehicle) return false;
                     if (statusVal !== 'all' && b.status !== statusVal) return false;
@@ -2237,12 +2362,22 @@
                                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E7EB] text-[11px]">
                                     <div class="truncate text-slate-600">
                                         Đặt bởi: <strong class="text-[#111827]">${escapeHtml(b.requester)}</strong> • <span>${escapeHtml(b.project)}</span>
+                                        ${b.cancelReason ? `<div class="text-rose-700 font-semibold mt-0.5 truncate">Lý do hủy: ${escapeHtml(b.cancelReason)}</div>` : ''}
                                     </div>
-                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                        class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
-                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                                        <span>Thẻ Lệnh QR</span>
-                                    </button>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
+                                            <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                                                <span>Hủy yêu cầu</span>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${b.status === 'approved' ? 'btn-spa-primary' : 'bg-white border border-[#E5E7EB] text-[#111827] hover:border-[#9E1422]'} font-display font-bold text-[11px] cursor-pointer">
+                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                                            <span>Thẻ Lệnh QR</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -2280,10 +2415,18 @@
                                 </td>
                                 <td class="px-3.5 py-3">${renderStatusPill(b.status)}</td>
                                 <td class="px-3.5 py-3 text-right">
-                                    <button type="button" onclick="openDispatchPassModal('${b.id}')"
-                                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
-                                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
-                                    </button>
+                                    <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${b.status === 'pending' && isOwnSupervisorBooking(b, activeUser) ? `
+                                            <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 font-display font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" onclick="openDispatchPassModal('${b.id}')"
+                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#111827] hover:bg-[#9E1422] text-white font-display font-bold text-[11px] transition cursor-pointer">
+                                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lệnh QR
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         `;
@@ -2507,8 +2650,10 @@
             ['supervisorLoginPanel','managerAccessPanel','systemAdminAccessPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
         }
         function finishAccess(user) {
-            setActiveUser(user); document.getElementById('accessGate').classList.add('hidden');
-            document.getElementById('headerAdminStatusText').textContent = user.role === 'system_admin' ? 'Admin hệ thống • Đăng xuất' : user.role === 'manager' ? 'Trưởng phòng • Đăng xuất' : user.role === 'supervisor' ? user.name + ' • Đăng xuất' : 'Lái xe • Đăng xuất';
+            setActiveUser(user);
+            if (user.role === 'supervisor' || user.role === 'manager') requestBrowserNotificationPermission();
+            document.getElementById('accessGate').classList.add('hidden');
+            document.getElementById('headerAdminStatusText').textContent = 'Đăng xuất';
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin hệ thống thành công.' : user.role === 'manager' ? 'Đăng nhập Trưởng phòng thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
@@ -2529,7 +2674,7 @@
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver);
             ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
-            if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; }
+            if (role === 'supervisor') { document.getElementById('inputRequester').value=u.name||''; document.getElementById('inputRequesterPhone').value=u.phone||''; document.getElementById('inputProject').value=u.project||''; document.getElementById('filterListMonth').value=''; }
             document.getElementById('filterListStatus').value = driver ? 'approved' : document.getElementById('filterListStatus').value;
             document.getElementById('filterListStatus').disabled = driver;
         }
@@ -2654,6 +2799,7 @@
             b.status = 'approved';
             b.approvedAt = new Date().toISOString();
             b.approvedBy = getActiveUser()?.name || 'Trưởng phòng';
+            b.statusNoticeAt = b.approvedAt;
             addAuditLog('Duyệt phiếu đăng ký', `${b.dispatchCode || b.id} • ${b.requester || ''} • ${b.date || ''}`);
             if (!b.dispatchCode) {
                 b.dispatchCode = 'SGC-' + String(Math.floor(10000 + Math.random() * 90000));
@@ -2714,10 +2860,10 @@
                     class="px-3.5 py-2 rounded-xl bg-[#111827] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
                     <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Thẻ Lệnh QR
                 </button>
-                ${b.status === 'pending' && getActiveUser()?.role === 'supervisor' && b.requesterUserId === getActiveUser()?.id ? `
-                    <button type="button" onclick="cancelPendingBooking('${b.id}')"
+                ${b.status === 'pending' && isOwnSupervisorBooking(b, getActiveUser()) ? `
+                    <button type="button" onclick="openSupervisorCancelModal('${b.id}')"
                         class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
-                        Hủy đơn chờ duyệt
+                        Hủy yêu cầu
                     </button>
                 ` : ''}
                 <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#111827] text-xs font-bold cursor-pointer">Đóng</button>
@@ -2731,24 +2877,22 @@
             document.getElementById('detailModal').classList.add('hidden');
         }
 
-        async function cancelPendingBooking(id) {
+        function openSupervisorCancelModal(id) {
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
-            if (!b || b.status !== 'pending' || user?.role !== 'supervisor' || b.requesterUserId !== user.id) {
-                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error'); return;
+            if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+                showToast('Chỉ Giám sát tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
+                return;
             }
-            const reason = prompt('Lý do hủy yêu cầu (bắt buộc):');
-            if (reason === null) return;
-            if (!reason.trim()) { showToast('Vui lòng nhập lý do hủy.', 'error'); return; }
-            b.status = 'cancelled';
-            b.cancelledAt = new Date().toISOString();
-            b.cancelledBy = user.name || 'Giám sát';
-            b.cancelReason = reason.trim();
-            addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason.trim()}`);
-            closeDetailModal();
-            renderAll();
-            const saved = await pushStateToCloud();
-            showToast(saved ? 'Đã hủy yêu cầu; lịch sử được giữ lại và khung giờ đã mở.' : 'Đã cập nhật cục bộ; đồng bộ đám mây chưa thành công.', saved ? 'success' : 'error');
+            state.activeSupervisorCancelId = id;
+            document.getElementById('supervisorCancelReasonInput').value = '';
+            document.getElementById('supervisorCancelModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeSupervisorCancelModal() {
+            document.getElementById('supervisorCancelModal').classList.add('hidden');
+            state.activeSupervisorCancelId = null;
         }
 
         function openChangePwdModal() {
@@ -3156,7 +3300,7 @@
             applyRoleAccess();
             document.getElementById('heroSelectedDateLabel').textContent = formatDisplayDate(todayStr);
             document.getElementById('gridDateDisplayBadge').textContent = formatDisplayDate(todayStr);
-            document.getElementById('filterListMonth').value = todayStr.slice(0, 7);
+            document.getElementById('filterListMonth').value = getActiveUser()?.role === 'supervisor' ? '' : todayStr.slice(0, 7);
 
             // Điều hướng tháng
             document.getElementById('btnPrevMonth').addEventListener('click', () => {
@@ -3349,6 +3493,37 @@
                 renderAll();
                 await pushStateToCloud();
                 showToast('Đã từ chối đơn và mở trống khung giờ!', 'warning');
+            });
+
+            // Form Giám sát hủy yêu cầu đăng ký xe
+            document.getElementById('supervisorCancelForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = state.activeSupervisorCancelId;
+                const b = state.bookings.find(x => x.id === id);
+                const user = getActiveUser();
+                if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+                    showToast('Không thể hủy phiếu này (có thể phiếu đã được duyệt hoặc không thuộc quyền của bạn).', 'error');
+                    closeSupervisorCancelModal();
+                    return;
+                }
+                const reason = document.getElementById('supervisorCancelReasonInput').value.trim();
+                if (!reason) {
+                    showToast('Vui lòng nhập lý do hủy yêu cầu.', 'error');
+                    return;
+                }
+                b.status = 'cancelled';
+                b.cancelledAt = new Date().toISOString();
+                b.cancelledBy = user.name || 'Giám sát';
+                b.cancelReason = reason;
+                addAuditLog('Giám sát hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
+                closeSupervisorCancelModal();
+                closeDetailModal();
+                renderAll();
+                const saved = await pushStateToCloud();
+                showToast(
+                    saved ? 'Đã hủy yêu cầu đăng ký xe và mở trống khung giờ trên lịch!' : 'Đã hủy cục bộ; đồng bộ Firebase chưa thành công.',
+                    saved ? 'success' : 'error'
+                );
             });
 
             // Form Đổi mật khẩu
