@@ -545,6 +545,31 @@
                 </div>
             </div>
 
+            <!-- KHU VỰC DUYỆT NHANH TRÊN TAB ĐẶT XE & LỊCH THÁNG (DÀNH CHO TRƯỞNG PHÒNG & ADMIN) -->
+            <div id="calendarQuickApproveSection" class="hidden bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB]">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Phê Duyệt Nhanh Tại Chỗ</span>
+                            <span id="calQuickPendingBadge" class="px-2 py-0.5 rounded-full bg-[#9E1422] text-white font-display text-[11px] font-extrabold">0</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-[#111827] mt-0.5">
+                            Yêu Cầu Đăng Ký Xe Đang Chờ Duyệt
+                        </h2>
+                        <p class="text-xs text-slate-500">
+                            Bạn có thể bấm trực tiếp vào ô màu vàng trên bảng giờ phía trên hoặc duyệt nhanh ngay tại danh sách bên dưới.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnToggleCalApproveScope" onclick="toggleCalApproveScope()"
+                            class="px-3 py-1.5 rounded-xl bg-[#F8F7F5] hover:bg-slate-200/70 border border-[#E5E7EB] text-xs font-bold text-[#111827] cursor-pointer">
+                            Đang xem: Tất cả ngày
+                        </button>
+                    </div>
+                </div>
+                <div id="calendarQuickApproveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
+
             <!-- BƯỚC 3: ĐIỀN THÔNG TIN CHUYẾN XE -->
             <div id="bookingFormCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm transition-all duration-300">
                     <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E5E7EB]">
@@ -1388,6 +1413,7 @@
             driverFilterVehicle: 'all',
             driverViewMode: 'cards',
             approveFilter: 'pending',
+            calApproveOnlySelectedDate: false,
             activeDetailId: null,
             activeRejectId: null,
             activeSupervisorCancelId: null,
@@ -2038,6 +2064,7 @@
             syncSelectionToFormUI();
             renderMonthlyCalendar();
             renderDailyTimeGrid();
+            renderCalendarQuickApprove();
             updateHeroStats();
         }
 
@@ -2869,7 +2896,7 @@
             }
             if (matDesc) {
                 matDesc.innerHTML = isMgr
-                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm vào các ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) để xem chi tiết chuyến xe hoặc sang tab <strong>Duyệt Lịch</strong> để phê duyệt.'
+                    ? 'Tài khoản <strong>Trưởng phòng</strong> được khóa chức năng đăng ký xe. Bấm trực tiếp vào các ô chờ duyệt (<i data-lucide="lock" class="w-3 h-3 inline text-amber-700"></i>) trên bảng giờ hoặc dùng khung <strong>Phê Duyệt Nhanh</strong> bên dưới để duyệt ngay.'
                     : isSysAdmin
                         ? 'Admin hệ thống có quyền chọn khung giờ và lập phiếu <strong>đăng ký ngoại lệ</strong> (hoặc đặt hộ Khách hàng) tại Bước 3 bên dưới.'
                         : 'Bấm chọn các ô <strong class="text-emerald-700">Trống (+)</strong> của xe cần đặt → hệ thống tự khóa giờ &amp; chuyển sang <strong>Bước 3: Điền thông tin chuyến</strong>. Ô đã đặt (<i data-lucide="lock" class="w-3 h-3 inline text-[#9E1422]"></i>) bấm vào để xem chi tiết.';
@@ -3061,7 +3088,24 @@
             `;
 
             const footer = document.getElementById('detailModalFooter');
+            const canApproveHere = isAdminUnlocked();
             footer.innerHTML = `
+                ${canApproveHere && b.status === 'pending' ? `
+                    <button type="button" onclick="approveBooking('${b.id}'); closeDetailModal();"
+                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i> Phê duyệt
+                    </button>
+                    <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
+                        class="px-3.5 py-2 rounded-xl bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-xs font-bold transition cursor-pointer">
+                        Từ chối
+                    </button>
+                ` : ''}
+                ${canApproveHere && b.status === 'approved' ? `
+                    <button type="button" onclick="closeDetailModal(); openRejectModal('${b.id}');"
+                        class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                        Thu hồi
+                    </button>
+                ` : ''}
                 ${canViewDispatchOrder(getActiveUser()?.role) ? `
                     <button type="button" onclick="openDispatchPassModal('${b.id}'); closeDetailModal();"
                         class="px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#9E1422] text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
@@ -3490,11 +3534,92 @@
             pushStateToCloud();
         }
 
+        function toggleCalApproveScope() {
+            state.calApproveOnlySelectedDate = !state.calApproveOnlySelectedDate;
+            renderCalendarQuickApprove();
+        }
+
+        function renderCalendarQuickApprove() {
+            const sec = document.getElementById('calendarQuickApproveSection');
+            const grid = document.getElementById('calendarQuickApproveGrid');
+            const badge = document.getElementById('calQuickPendingBadge');
+            const scopeBtn = document.getElementById('btnToggleCalApproveScope');
+            if (!sec || !grid) return;
+
+            if (!isAdminUnlocked()) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+
+            const allPending = state.bookings
+                .filter(b => b.status === 'pending')
+                .sort((a, b) => a.date.localeCompare(b.date) || Math.min(...a.slots) - Math.min(...b.slots));
+
+            const list = state.calApproveOnlySelectedDate
+                ? allPending.filter(b => b.date === state.selectedDate)
+                : allPending;
+
+            if (badge) badge.textContent = list.length;
+            if (scopeBtn) {
+                scopeBtn.textContent = state.calApproveOnlySelectedDate
+                    ? `Đang lọc: Ngày ${formatDisplayDate(state.selectedDate)} (Xem tất cả)`
+                    : `Đang xem: Tất cả ngày (${allPending.length})`;
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-slate-400 bg-[#F8F7F5] rounded-xl border border-[#E5E7EB]">Không có phiếu đăng ký xe nào đang chờ duyệt${state.calApproveOnlySelectedDate ? ' trong ngày ' + formatDisplayDate(state.selectedDate) : ''}.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(b => {
+                const v = getVehicleById(b.vehicleId);
+                const isSelectedDay = b.date === state.selectedDate;
+                return `
+                    <div class="rounded-xl p-4 border ${isSelectedDay ? 'border-[#9E1422]/35 bg-[#FDF2F3]/30' : 'border-[#E5E7EB] bg-[#F8F7F5]/70'} flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-display font-extrabold text-sm text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span></div>
+                                    <button type="button" onclick="selectDate('${b.date}')" class="text-[11px] font-bold text-[#9E1422] hover:underline cursor-pointer">
+                                        📅 ${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}
+                                    </button>
+                                </div>
+                                ${renderStatusPill(b.status)}
+                            </div>
+                            <div class="text-slate-700 pt-1">
+                                <div><strong>Người đặt:</strong> ${escapeHtml(b.requester)}${b.requesterPhone ? ` (${escapeHtml(b.requesterPhone)})` : ''} • <strong>Dự án:</strong> ${escapeHtml(b.project)}</div>
+                                <div><strong>Hành trình:</strong> ${escapeHtml(b.fromLocation)} ⇄ ${escapeHtml(b.toLocation)}</div>
+                                <div class="text-slate-500 line-clamp-1"><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/70">
+                            <button type="button" onclick="openDetailModal('${b.id}')"
+                                class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-[11px] font-bold text-slate-700 hover:border-[#9E1422] cursor-pointer">
+                                Chi tiết
+                            </button>
+                            <button type="button" onclick="approveBooking('${b.id}')"
+                                class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i> Phê duyệt
+                            </button>
+                            <button type="button" onclick="openRejectModal('${b.id}')"
+                                class="px-3 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-[11px] font-bold transition cursor-pointer">
+                                Từ chối
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ root: grid });
+        }
+
         function renderAll() {
             populateVehicleDropdowns();
             updateHeroStats();
             renderMonthlyCalendar();
             renderDailyTimeGrid();
+            renderCalendarQuickApprove();
             if (!document.getElementById('tabList').classList.contains('hidden') || getActiveUser()?.role === 'supervisor') renderDriverScheduleTab();
             if (!document.getElementById('tabApprove').classList.contains('hidden')) renderApproveTab();
             if (!document.getElementById('tabFleet').classList.contains('hidden')) renderFleetTab();
