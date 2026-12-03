@@ -171,9 +171,9 @@
         <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <button type="button" onclick="enterExternalCustomerView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-rose-50 text-[#9E1422] flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng ngoài công ty</div><p class="text-xs text-slate-500 mt-1">Vào thẳng trang đăng ký thuê/đặt xe và tra cứu kết quả phê duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng ký xe ngay →</span></button>
           <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản nội bộ để đăng ký xe, theo dõi phiếu và tiến độ thi công.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
-          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Lái xe</div><p class="text-xs text-slate-500 mt-1">Không cần tài khoản. Chỉ xem lịch xe đã được Quản lý phòng TKDV duyệt.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
-          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phòng TKDV</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký, quản lý đội xe, theo dõi tiến độ và thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
-          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin</div><p class="text-xs text-slate-500 mt-1">Toàn quyền, cập nhật tiến độ thi công, quản trị tài khoản và xuất Excel.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
+          <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Tài xế</div><p class="text-xs text-slate-500 mt-1">Chọn mã hiệu xe để xem nhanh lịch xe chạy đã được duyệt và chuyến tiếp theo theo thời gian thực.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
+          <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phòng TKDV</div><p class="text-xs text-slate-500 mt-1">Duyệt đăng ký và theo dõi thống kê giờ xe chạy.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
+          <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin</div><p class="text-xs text-slate-500 mt-1">Toàn quyền quản trị xe - khách hàng, tài khoản và dữ liệu hệ thống.</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
         <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
         <div class="text-center pt-2">
@@ -325,7 +325,7 @@
                     <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
                         class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings-2" class="w-4 h-4"></i>
-                        <span>Quản Lý Đội Xe</span>
+                        <span>Quản lý xe - Khách hàng</span>
                     </button>
                     <button type="button" id="navTabHours" onclick="switchMainTab('hours')"
                         class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
@@ -690,6 +690,22 @@
         <!-- TAB 2: DANH SÁCH & LỊCH TÀI XẾ                        -->
         <!-- ===================================================== -->
         <section id="tabList" class="hidden space-y-5 animate-fade-up">
+            <div id="driverQuickView" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs">
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E1422]">Tra cứu nhanh</span>
+                    <h2 class="font-display font-extrabold text-lg text-[#111827] mt-1">Chọn mã hiệu xe của bạn</h2>
+                    <p class="text-xs text-slate-500 mt-1">Chọn đúng xe để xem toàn bộ lịch chạy đã được duyệt, sắp xếp từ ngày và giờ gần nhất.</p>
+                    <div id="driverVehicleTiles" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mt-4"></div>
+                </div>
+                <div id="driverQuickSchedule" class="hidden space-y-4">
+                    <div class="rounded-2xl bg-gradient-to-r from-[#9E1422] to-[#6E0D17] text-white p-4 sm:p-5 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-[10px] font-bold uppercase tracking-wider text-[#F5C542]">Xe đang xem</div><h3 id="driverQuickVehicleName" class="font-display font-extrabold text-xl">--</h3><div id="driverQuickVehicleMeta" class="text-xs text-white/80 mt-1">--</div></div><span class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs font-bold">Lịch đã duyệt</span></div>
+                        <div class="mt-4 p-3 rounded-xl bg-black/20 border border-white/15"><div class="text-[10px] uppercase tracking-wider font-bold text-[#F5C542]">Chuyến chạy tiếp theo</div><div id="driverQuickNextTrip" class="font-display font-extrabold text-base mt-1">Đang cập nhật...</div><div id="driverQuickNextCountdown" class="text-xs text-white/80 mt-1">--</div></div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy từ hôm nay</h3><p class="text-[11px] text-slate-500 mt-0.5">Lịch được cập nhật tự động theo thời gian thực</p></div><span id="driverQuickScheduleCount" class="text-xs text-slate-500">0 chuyến</span></div><div id="driverQuickScheduleList" class="space-y-2"></div></div>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-slate-500">Chuyến đã chạy</h3><p class="text-[11px] text-slate-400 mt-0.5">Các chuyến có thời gian kết thúc trước thời điểm hiện tại</p></div><span id="driverQuickHistoryCount" class="text-xs text-slate-400">0 chuyến</span></div><div id="driverQuickHistoryList" class="space-y-2"></div></div>
+                </div>
+            </div>
 
             <!-- Dải thẻ chọn nhanh theo từng xe cho Tài xế -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs space-y-3">
@@ -970,7 +986,7 @@
                             Đã xác thực Quản Trị Đội Xe
                         </span>
                         <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#111827] mt-1">
-                            Quản Lý Danh Mục Đội Xe (<span id="fleetTotalCountLabel">6</span> Xe) — Phòng TKDV SGC
+                            Quản lý xe - Khách hàng (<span id="fleetTotalCountLabel">6</span> Xe) — Phòng TKDV SGC
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">
                             Chỉnh sửa Tên xe, Biển số, Tài xế, hoặc Thêm / Xóa xe. Dữ liệu đồng bộ tức thì lên Firebase.
@@ -1912,6 +1928,8 @@
 
         let eventSource = null;
         let pollTimer = null;
+        let driverClockTimer = null;
+        if (!driverClockTimer) driverClockTimer = setInterval(() => { if (getActiveUser()?.role === 'driver') renderDriverQuickView(); }, 30000);
 
         // ---------------------------------------------------------
         // 2. DỮ LIỆU MẪU THỰC TẾ PHÒNG TKDV SGC
@@ -2399,10 +2417,12 @@
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
             if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
+            if (tab === 'fleet' && role !== 'system_admin') tab = role === 'driver' ? 'list' : 'calendar';
             if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'system'].includes(tab)) {
                 tab = role === 'driver' ? 'list' : 'calendar';
             }
-            if (tab === 'progress' && !['manager', 'system_admin', 'admin', 'supervisor'].includes(role)) {
+            if (role === 'system_admin' && tab === 'approve') tab = 'system';
+            if (tab === 'progress' && role !== 'system_admin') {
                 tab = role === 'driver' ? 'list' : 'calendar';
             }
             if (!role && tab !== 'calendar') tab = 'calendar';
@@ -2840,7 +2860,7 @@
                     return true;
                 })
                 .sort((a, b) => {
-                    if (a.date !== b.date) return b.date.localeCompare(a.date);
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
                     return Math.min(...a.slots) - Math.min(...b.slots);
                 });
         }
@@ -2853,7 +2873,54 @@
             }
         }
 
+        function selectDriverQuickVehicle(vehicleId) {
+            state.driverFilterVehicle = vehicleId;
+            renderDriverScheduleTab();
+        }
+
+        function renderDriverQuickView() {
+            const active = getActiveUser();
+            const root = document.getElementById('driverQuickView');
+            if (!root) return;
+            const isDriver = active?.role === 'driver';
+            root.classList.toggle('hidden', !isDriver);
+            const legacyChildren = Array.from(document.getElementById('tabList').children).filter(el => el.id !== 'driverQuickView');
+            legacyChildren.forEach(el => el.classList.toggle('hidden', isDriver));
+            if (!isDriver) return;
+            const tiles = document.getElementById('driverVehicleTiles');
+            tiles.innerHTML = state.vehicles.map(v => {
+                const chosen = state.driverFilterVehicle === v.id;
+                return `<button type="button" onclick="selectDriverQuickVehicle('${v.id}')" class="text-left rounded-xl border p-3.5 transition ${chosen ? 'bg-[#FDF2F3] border-[#9E1422] ring-2 ring-[#9E1422]/15' : 'bg-[#F8F7F5] border-[#E5E7EB] hover:border-[#9E1422]/50'}"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mã hiệu xe</div><div class="font-display font-extrabold text-base text-[#9E1422] mt-1">${escapeHtml(v.name)}</div><div class="text-[11px] text-slate-600 mt-1">${escapeHtml(v.plate || 'Chưa có biển số')}</div><div class="text-[10px] text-slate-500 mt-1 truncate">${escapeHtml(v.driver || '')}</div></button>`;
+            }).join('');
+            const schedulePanel = document.getElementById('driverQuickSchedule');
+            const vehicle = state.vehicles.find(v => v.id === state.driverFilterVehicle);
+            schedulePanel.classList.toggle('hidden', !vehicle);
+            if (!vehicle) return;
+            document.getElementById('driverQuickVehicleName').textContent = vehicle.name;
+            document.getElementById('driverQuickVehicleMeta').textContent = `${vehicle.plate || 'Chưa có biển số'} • Tài xế: ${vehicle.driver || 'Chưa cập nhật'}`;
+            const allTrips = state.bookings.filter(b => b.vehicleId === vehicle.id && b.status === 'approved').slice().sort((a,b) => a.date.localeCompare(b.date) || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
+            const now = new Date();
+            const tripStart = b => { const slot = TIME_SLOTS.find(x => x.index === Math.min(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.start || '00:00'}:00`); };
+            const tripEnd = b => { const slot = TIME_SLOTS.find(x => x.index === Math.max(...(b.slots || [0]))); return new Date(`${b.date}T${slot?.end || '23:59'}:00`); };
+            // Lịch chính chỉ giữ các chuyến chưa kết thúc; chuyến đã kết thúc chuyển xuống lịch sử.
+            const upcomingTrips = allTrips.filter(b => tripEnd(b) > now);
+            const completedTrips = allTrips.filter(b => tripEnd(b) <= now).sort((a,b) => b.date.localeCompare(a.date) || Math.max(...(b.slots || [0])) - Math.max(...(a.slots || [0])));
+            document.getElementById('driverQuickScheduleCount').textContent = `${upcomingTrips.length} chuyến`;
+            document.getElementById('driverQuickHistoryCount').textContent = `${completedTrips.length} chuyến`;
+            const upcoming = upcomingTrips[0];
+            document.getElementById('driverQuickNextTrip').textContent = upcoming ? `${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}` : 'Hôm nay không còn chuyến sắp tới';
+            document.getElementById('driverQuickNextCountdown').textContent = upcoming ? (tripStart(upcoming) > now ? `Còn ${Math.max(0, Math.floor((tripStart(upcoming)-now)/60000))} phút nữa khởi hành` : 'Chuyến xe đang chạy • cập nhật theo thời gian thực') : 'Lịch sẽ tự cập nhật khi có chuyến mới được duyệt';
+            const renderTrip = (b, completed) => {
+                const isRunning = !completed && tripStart(b) <= now && tripEnd(b) > now;
+                const slot = getSlotRangeText(b.slots);
+                return `<div class="rounded-xl border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${completed ? 'bg-slate-100 border-slate-200 text-slate-400' : isRunning ? 'bg-emerald-50 border-emerald-200 text-[#111827]' : 'bg-white border-[#E5E7EB] text-[#111827]'}"><div><div class="font-display font-extrabold text-sm ${completed ? 'text-slate-400' : isRunning ? 'text-emerald-800' : 'text-[#9E1422]'}">${formatDisplayDate(b.date)} • ${slot}</div><div class="text-xs mt-1 ${completed ? 'text-slate-400' : 'text-slate-700'}">${escapeHtml(b.fromLocation || '')} → ${escapeHtml(b.toLocation || '')}</div><div class="text-[11px] mt-1 ${completed ? 'text-slate-400' : 'text-slate-500'}">${escapeHtml(b.project || '')}${b.purpose ? ' • ' + escapeHtml(b.purpose) : ''}</div></div><span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-lg ${completed ? 'bg-slate-200 text-slate-500' : isRunning ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-50 text-sky-700'}">${completed ? 'Đã chạy' : isRunning ? 'Đang chạy' : 'Sắp tới'}</span></div>`;
+            };
+            document.getElementById('driverQuickScheduleList').innerHTML = upcomingTrips.length ? upcomingTrips.map(b => renderTrip(b, false)).join('') : '<div class="text-center py-8 text-sm text-slate-400">Không có chuyến nào còn lại từ thời điểm hiện tại.</div>';
+            document.getElementById('driverQuickHistoryList').innerHTML = completedTrips.length ? completedTrips.map(b => renderTrip(b, true)).join('') : '<div class="text-center py-6 text-sm text-slate-400">Chưa có chuyến nào đã chạy.</div>';
+        }
+
         function renderDriverScheduleTab() {
+            renderDriverQuickView();
             const activeUser = getActiveUser();
             const isSup = activeUser?.role === 'supervisor';
             const isDrv = activeUser?.role === 'driver';
@@ -3337,7 +3404,7 @@
                 bar.classList.add('hidden');
                 return;
             }
-            const displayName = user.name || (user.role === 'manager' ? 'Quản lý phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Lái xe');
+            const displayName = user.name || (user.role === 'manager' ? 'Quản lý phòng TKDV' : user.role === 'system_admin' ? 'Admin hệ thống' : user.role === 'external_customer' ? 'Khách hàng ngoài Công ty' : 'Tài xế');
             txt.textContent = `Xin chào ${displayName}`;
             if (sub) {
                 sub.textContent = user.role === 'supervisor'
@@ -3348,7 +3415,7 @@
                             ? 'Vai trò: Quản lý phòng TKDV'
                             : user.role === 'system_admin'
                                 ? 'Vai trò: Admin'
-                                : 'Chế độ xem lịch Lái xe';
+                                : 'Chế độ xem lịch Tài xế';
             }
             bar.classList.remove('hidden');
         }
@@ -3361,19 +3428,19 @@
             document.getElementById('headerAdminStatusBtn').classList.remove('hidden');
             updateTopGreetingBanner(user);
             applyRoleAccess(); switchMainTab(user.role === 'driver' ? 'list' : user.role === 'system_admin' ? 'system' : 'calendar'); renderAll();
-            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phòng TKDV thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho lái xe.', 'success');
+            showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phòng TKDV thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho tài xế.', 'success');
         }
-        function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Lái xe' }); }
+        function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Tài xế' }); }
         function enterExternalCustomerView() { finishAccess({ id: 'external-' + Date.now(), role: 'external_customer', name: 'Khách hàng ngoài Công ty' }); }
         function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
         function applyRoleAccess() {
             const u = getActiveUser(), role = u?.role,
             _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver', isExt = role === 'external_customer';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
-            document.getElementById('navTabApprove').classList.toggle('hidden', !admin);
-            document.getElementById('navTabFleet').classList.toggle('hidden', !admin);
+            document.getElementById('navTabApprove').classList.toggle('hidden', !admin || systemAdmin);
+            document.getElementById('navTabFleet').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabHours').classList.toggle('hidden', !admin);
-            document.getElementById('navTabProgress').classList.toggle('hidden', !(admin || role === 'supervisor'));
+            document.getElementById('navTabProgress').classList.toggle('hidden', !systemAdmin);
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : role === 'driver' ? 'Lịch Xe Chạy' : 'Danh Sách & Lịch Tài Xế';
@@ -3478,6 +3545,7 @@
             if (isMgr && state.selection.slots.length > 0) { state.selection = { vehicleId: '', slots: [] }; syncSelectionToFormUI(); }
         }
         function isAdminUnlocked() { return ['manager','system_admin','admin'].includes(getActiveUser()?.role) && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
+        function isFleetAdminUnlocked() { return getActiveUser()?.role === 'system_admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
         function isSystemAdmin() { return getActiveUser()?.role === 'system_admin' && sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true'; }
 
         function toggleAdminPwdVisibility() {
@@ -3739,7 +3807,7 @@
             const lockScreen = document.getElementById('fleetLockScreen');
             const panel = document.getElementById('fleetDashboardPanel');
 
-            if (!isAdminUnlocked()) {
+            if (!isFleetAdminUnlocked()) {
                 lockScreen.classList.remove('hidden');
                 panel.classList.add('hidden');
                 lucide.createIcons();
