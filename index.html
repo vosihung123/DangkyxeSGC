@@ -680,6 +680,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-[10px] font-bold uppercase tracking-wider text-[#F5C542]">Xe đang xem</div><h3 id="driverQuickVehicleName" class="font-display font-extrabold text-xl">--</h3><div id="driverQuickVehicleMeta" class="text-xs text-white/80 mt-1">--</div></div><span class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs font-bold">Lịch đã duyệt</span></div>
                         <div class="mt-4 p-3 rounded-xl bg-black/20 border border-white/15"><div class="text-[10px] uppercase tracking-wider font-bold text-[#F5C542]">Chuyến chạy tiếp theo</div><div id="driverQuickNextTrip" class="font-display font-extrabold text-base mt-1">Đang cập nhật...</div><div id="driverQuickNextCountdown" class="text-xs text-white/80 mt-1">--</div></div>
                     </div>
+                    <div id="driverQuickUnratedAlert" class="hidden rounded-2xl border-2 border-rose-300 bg-rose-50 p-4 shadow-sm"><div class="flex items-start gap-3"><div class="shrink-0 rounded-xl bg-rose-600 text-white p-2"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-display font-extrabold text-sm text-rose-900">Cảnh báo: Chuyến đã kết thúc nhưng chưa được đánh giá</h3><span id="driverQuickUnratedCount" class="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">0 chuyến</span></div><p class="text-xs leading-5 text-rose-800 mt-1">Các chuyến dưới đây đã hết thời gian theo lịch nhưng người đăng ký chưa xác nhận hoàn thành và chấm điểm. Chuyến chỉ được ghi nhận hoàn thành sau khi có đánh giá.</p><div id="driverQuickUnratedList" class="grid grid-cols-1 lg:grid-cols-2 gap-2 mt-3"></div></div></div></div>
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E7EB] shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy từ hôm nay</h3><p class="text-[11px] text-slate-500 mt-0.5">Lịch được cập nhật tự động theo thời gian thực</p></div><span id="driverQuickScheduleCount" class="text-xs text-slate-500">0 chuyến</span></div><div id="driverQuickScheduleList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs"><div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="font-display font-extrabold text-base text-slate-500">Chuyến đã chạy</h3><p class="text-[11px] text-slate-400 mt-0.5">Các chuyến có thời gian kết thúc trước thời điểm hiện tại</p></div><span id="driverQuickHistoryCount" class="text-xs text-slate-400">0 chuyến</span></div><div id="driverQuickHistoryList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
                 </div>
@@ -2904,10 +2905,21 @@
             const tripStart = b => { const slot=TIME_SLOTS.find(x=>x.index===Math.min(...(b.slots||[0]))); return new Date(`${b.date}T${slot?.start||'00:00'}:00`); };
             const tripEnd = b => { const slot=TIME_SLOTS.find(x=>x.index===Math.max(...(b.slots||[0]))); return new Date(`${b.date}T${slot?.end||'23:59'}:00`); };
             const upcomingTrips = allTrips.filter(b=>b.status==='approved' && tripEnd(b)>now);
+            // Chuyến đã hết thời gian nhưng vẫn ở trạng thái approved là chưa được người đăng ký đánh giá hoàn thành.
+            const unratedEndedTrips = allTrips.filter(b=>b.status==='approved' && tripEnd(b)<=now)
+                .sort((a,b)=>b.date.localeCompare(a.date)||Math.max(...(b.slots||[0]))-Math.max(...(a.slots||[0])));
             const completedTrips = allTrips.filter(b=>b.status==='completed').sort((a,b)=>b.date.localeCompare(a.date)||Math.max(...(b.slots||[0]))-Math.max(...(a.slots||[0])));
             const upcoming = upcomingTrips[0];
             document.getElementById('driverQuickScheduleCount').textContent = `${upcomingTrips.length} chuyến`;
             document.getElementById('driverQuickHistoryCount').textContent = `${completedTrips.length} chuyến`;
+            const unratedAlert = document.getElementById('driverQuickUnratedAlert');
+            const unratedList = document.getElementById('driverQuickUnratedList');
+            unratedAlert.classList.toggle('hidden', unratedEndedTrips.length === 0);
+            document.getElementById('driverQuickUnratedCount').textContent = `${unratedEndedTrips.length} chuyến`;
+            unratedList.innerHTML = unratedEndedTrips.map(b => {
+                const phone = String(b.requesterPhone || '').replace(/[^\d+]/g,'');
+                return `<div class="rounded-xl border border-rose-200 bg-white p-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold text-xs text-rose-900">${escapeHtml(b.dispatchCode || 'Chuyến xe')}</span><span class="text-[10px] font-bold text-rose-700">Chưa đánh giá</span></div><div class="text-xs font-bold text-slate-800 mt-1">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div><div class="text-[11px] text-slate-600 mt-1">Người đặt: <b>${escapeHtml(b.requester || 'Chưa cập nhật')}</b> • ${escapeHtml(b.requesterPhone || 'Chưa có SĐT')}</div>${phone ? `<a href="tel:${phone}" class="inline-flex items-center gap-1 mt-2 rounded-lg bg-rose-700 px-2.5 py-1.5 text-[11px] font-bold text-white"><i data-lucide="phone" class="w-3 h-3"></i> Liên hệ người đặt</a>` : ''}</div>`;
+            }).join('');
             document.getElementById('driverQuickNextTrip').textContent = upcoming ? `${formatDisplayDate(upcoming.date)} • ${getSlotRangeText(upcoming.slots)}` : 'Không có chuyến sắp tới';
             document.getElementById('driverQuickNextCountdown').textContent = upcoming ? (tripStart(upcoming)>now ? `Còn ${Math.max(0,Math.floor((tripStart(upcoming)-now)/60000))} phút nữa khởi hành` : 'Chuyến xe đang chạy • cập nhật theo thời gian thực') : 'Lịch sẽ tự cập nhật khi có chuyến mới được duyệt';
 
@@ -2937,6 +2949,7 @@
             document.getElementById('driverQuickScheduleList').innerHTML = upcomingTrips.length ? upcomingTrips.map(b=>tripCard(b,false)).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Không có chuyến nào còn lại từ thời điểm hiện tại.</div>';
             document.getElementById('driverQuickHistoryList').innerHTML = completedTrips.length ? completedTrips.map(b=>tripCard(b,true)).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Chưa có chuyến nào đã hoàn thành và được đánh giá.</div>';
             lucide.createIcons({root:schedulePanel});
+            lucide.createIcons({root:unratedAlert});
         }
 
         function renderDriverScheduleTab() {
