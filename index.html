@@ -316,7 +316,19 @@
       </div>
         <div id="managerAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Quản lý phê duyệt</div><p class="text-xs text-slate-500 mt-1 mb-4">Tài khoản xử lý phê duyệt và điều hành đội xe.</p><form id="managerAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="managerAccessPassword">Mật khẩu Quản lý phê duyệt</label><input id="managerAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Quản lý phê duyệt"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Quản lý phê duyệt</button></form></div>
         <div id="systemAdminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin</div><p class="text-xs text-slate-500 mt-1 mb-4">Quyền quản trị toàn hệ thống.</p><form id="systemAdminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="systemAdminAccessPassword">Mật khẩu Admin</label><input id="systemAdminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Admin"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Admin</button></form></div>
-        <p class="text-center text-[11px] text-slate-400 mt-6">SGC Fleet • Phòng TKDV SGC</p>
+        <div id="accessWelcomeBanner" class="text-center mt-9 select-none">
+          <div class="flex items-center justify-center gap-3 sm:gap-4">
+            <span class="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#F5C542]"></span>
+            <span class="text-[#F5C542] text-sm" aria-hidden="true">✦</span>
+            <span class="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#F5C542]"></span>
+          </div>
+          <p class="font-display font-extrabold uppercase text-2xl sm:text-4xl tracking-[0.18em] sm:tracking-[0.25em] mt-2 leading-tight"
+             style="background:linear-gradient(90deg,#9E1422 0%,#C8102E 40%,#D4A017 75%,#9E1422 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(158,20,34,.18));">
+            Welcome to Phu Quoc
+          </p>
+          <svg class="mx-auto mt-2 w-40 sm:w-56 h-3" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M2 6 Q 15 0 28 6 T 54 6 T 80 6 T 106 6 T 132 6 T 158 6 T 184 6 T 210 6" stroke="#0EA5E9" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <p class="text-center text-[11px] text-slate-400 mt-4">SGC Fleet • Phòng TKDV SGC</p>
       </div></div>
     </div>
 
