@@ -3535,9 +3535,9 @@
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
                                         ${isSystemAdmin() && b.status === 'approved' ? `
-                                            <button type="button" onclick="adminCompleteBooking('${b.id}')" title="Admin xác nhận hoàn thành chuyến"
+                                            <button type="button" onclick="${b.isExceptionBooking === true ? `openAdminExceptionRatingModal('${b.id}')` : `adminCompleteBooking('${b.id}')`}" title="Admin xác nhận hoàn thành chuyến"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer">
-                                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành
+                                                <i data-lucide="${b.isExceptionBooking === true ? 'star' : 'check-circle-2'}" class="w-3.5 h-3.5"></i> ${b.isExceptionBooking === true ? 'Xác nhận & đánh giá' : 'Xác nhận hoàn thành'}
                                             </button>
                                         ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
@@ -3929,10 +3929,31 @@
             showToast('Đã xóa yêu cầu khỏi hệ thống.', 'info');
         }
 
+        let tripRatingAdminMode = false;
+
+        function openAdminExceptionRatingModal(bookingId) {
+            if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận và đánh giá yêu cầu ngoại lệ.', 'error'); return; }
+            const b = state.bookings.find(x => x.id === bookingId);
+            if (!b || b.status !== 'approved' || b.isExceptionBooking !== true) {
+                showToast('Chỉ yêu cầu ngoại lệ đã được duyệt mới có thể được Admin xác nhận hoàn thành và đánh giá.', 'error');
+                return;
+            }
+            const v = getVehicleById(b.vehicleId) || {};
+            tripRatingAdminMode = true;
+            document.getElementById('tripRatingBookingId').value = bookingId;
+            document.getElementById('tripRatingScore').value = '';
+            document.querySelector('#tripRatingModal h3').textContent = 'Admin xác nhận & đánh giá chuyến ngoại lệ';
+            document.getElementById('tripRatingDescription').textContent = `YÊU CẦU NGOẠI LỆ • ${b.dispatchCode || b.id} • ${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} • ${b.project || ''}. Admin xác nhận chuyến đã hoàn thành và ghi nhận điểm đánh giá từ 1–10.`;
+            document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Lưu đánh giá & xác nhận hoàn thành';
+            document.getElementById('tripRatingModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
         async function adminCompleteBooking(id) {
             if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận hoàn thành chuyến.', 'error'); return; }
             const booking = state.bookings.find(x => x.id === id);
             if (!booking || booking.status !== 'approved') { showToast('Chỉ chuyến đã được duyệt mới có thể xác nhận hoàn thành.', 'error'); return; }
+            if (booking.isExceptionBooking === true) { openAdminExceptionRatingModal(id); return; }
             const vehicle = getVehicleById(booking.vehicleId) || {};
             const code = booking.dispatchCode || booking.id;
             if (!confirm(`Admin xác nhận chuyến ${code} – ${vehicle.name || 'phương tiện'} ngày ${formatDisplayDate(booking.date)} đã hoàn thành?`)) return;
@@ -3962,6 +3983,9 @@
                 return;
             }
             const v = getVehicleById(b.vehicleId) || {};
+            tripRatingAdminMode = false;
+            document.querySelector('#tripRatingModal h3').textContent = 'Xác nhận hoàn thành chuyến xe';
+            document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Gửi đánh giá & hoàn thành';
             document.getElementById('tripRatingBookingId').value = bookingId;
             document.getElementById('tripRatingScore').value = '';
             document.getElementById('tripRatingDescription').textContent = `${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} • ${b.project || ''}. Chuyến chỉ được tính hoàn thành và đưa vào thống kê sau khi gửi đánh giá.`;
@@ -3975,6 +3999,26 @@
             const score = Number(document.getElementById('tripRatingScore').value);
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
+            if (tripRatingAdminMode) {
+                if (!isSystemAdmin() || !b || b.status !== 'approved' || b.isExceptionBooking !== true || !Number.isInteger(score) || score < 1 || score > 10) {
+                    showToast('Không thể xác nhận yêu cầu ngoại lệ. Vui lòng kiểm tra quyền Admin và điểm đánh giá.', 'error');
+                    return;
+                }
+                b.status = 'completed';
+                b.completionRating = score;
+                b.completedAt = new Date().toISOString();
+                b.completedBy = user?.name || 'Admin';
+                b.completionConfirmedByAdmin = true;
+                b.completionRatedByAdmin = true;
+                b.completionRatingBy = user?.name || 'Admin';
+                addAuditLog('Admin xác nhận hoàn thành & đánh giá yêu cầu ngoại lệ', `${b.dispatchCode || b.id} • ${b.requester || ''} • Đánh giá ${score}/10`);
+                tripRatingAdminMode = false;
+                closeTripRatingModal();
+                renderAll();
+                const saved = await pushStateToCloud();
+                showToast(saved ? `Admin đã xác nhận hoàn thành yêu cầu ngoại lệ và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+                return;
+            }
             if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
                 showToast('Không thể hoàn thành chuyến. Vui lòng kiểm tra quyền và điểm đánh giá.', 'error');
                 return;
@@ -4028,6 +4072,9 @@
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) && isTripTimeFinished(b) ? `
                     <button type="button" onclick="closeDetailModal(); openTripRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Hoàn thành &amp; đánh giá</button>
+                ` : ''}
+                ${isSystemAdmin() && b.status === 'approved' && b.isExceptionBooking === true ? `
+                    <button type="button" onclick="closeDetailModal(); openAdminExceptionRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i data-lucide="star" class="w-3.5 h-3.5 inline"></i> Admin xác nhận &amp; đánh giá</button>
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) ? `
                     <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
