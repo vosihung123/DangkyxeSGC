@@ -3534,6 +3534,12 @@
                                 </td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
+                                        ${isSystemAdmin() && b.status === 'approved' ? `
+                                            <button type="button" onclick="adminCompleteBooking('${b.id}')" title="Admin xác nhận hoàn thành chuyến"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer">
+                                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành
+                                            </button>
+                                        ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
                                             <button type="button" onclick="openTripRatingModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-display font-bold text-[11px] transition"><i data-lucide="star" class="w-3.5 h-3.5"></i> Hoàn thành &amp; đánh giá</button>
                                         ` : ''}
@@ -3837,8 +3843,11 @@
                                 </button>
                             ` : ''}
                             ${b.status === 'approved' ? `
-
-                                <button type="button" onclick="openRejectModal('${b.id}')"
+                                ${isSystemAdmin() ? `<button type="button" onclick="adminCompleteBooking('${b.id}')"
+                                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> Admin xác nhận hoàn thành
+                                </button>` : ''}
+                                <button type="button" onclick="openRejectModal('${b.id}')'"
                                     class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
                                     Thu hồi
                                 </button>
