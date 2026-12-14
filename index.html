@@ -291,15 +291,15 @@
             </svg>
         </div><div class="font-display font-extrabold text-lg sm:text-xl text-[#9E1422] tracking-wider uppercase">CÔNG TY TNHH KIẾN TRÚC CẢNH QUAN SUN GREEN</div><h1 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">HỆ THỐNG ĐĂNG KÝ &amp; ĐIỀU PHỐI XE</h1><p class="text-sm text-slate-500 mt-2">Phòng TKDV SGC • Chọn nhóm truy cập để tiếp tục</p></div>
         <div id="accessRolePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
+          <button type="button" onclick="showAccessForm('supervisor')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1">đăng ký nếu sử dụng lần đầu</p></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập →</span></button>
           <button type="button" onclick="enterDriverView()" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Tài xế</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Xem lịch xe →</span></button>
           <button type="button" onclick="showAccessForm('manager')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4"><i data-lucide="user-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Quản lý phê duyệt</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Quản lý →</span></button>
           <button type="button" onclick="showAccessForm('system_admin')" class="text-left bg-white border border-[#E5E7EB] hover:border-[#9E1422] rounded-2xl p-5 shadow-sm transition flex flex-col justify-between"><div><div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div><div class="font-display font-extrabold text-lg text-[#111827]">Admin</div></div><span class="inline-flex mt-4 text-xs font-bold text-[#9E1422]">Đăng nhập Admin →</span></button>
         </div>
         <div id="supervisorLoginPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Khách hàng nội bộ SGC</div><p class="text-xs text-slate-500 mt-1 mb-4">Đăng nhập bằng số điện thoại và mật khẩu đã đăng ký.</p><form id="supervisorLoginForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="supervisorUsername">Số điện thoại</label><input id="supervisorUsername" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập số điện thoại"></div><div><label class="block text-xs font-bold mb-1" for="supervisorPassword">Mật khẩu</label><input id="supervisorPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập</button></form>
-        <div class="text-center pt-2">
-          <span class="text-xs text-slate-500">Chưa có tài khoản?</span>
-          <button type="button" onclick="toggleSupervisorRegistration(true)" class="text-xs font-extrabold text-[#9E1422] hover:underline ml-1">Đăng ký Khách hàng nội bộ SGC</button>
+        <div class="text-center pt-3">
+          <span class="block text-xs text-slate-500 mb-2">Chưa có tài khoản? Đăng ký nếu sử dụng lần đầu</span>
+          <button type="button" onclick="toggleSupervisorRegistration(true)" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-display font-bold text-sm shadow-sm transition">Đăng ký Khách hàng nội bộ SGC</button>
         </div>
         <div id="supervisorRegisterPanel" class="hidden border-t border-[#E5E7EB] pt-4 mt-3">
           <h3 class="font-display font-extrabold text-base text-[#111827] mb-1">Đăng ký tài khoản Khách hàng nội bộ SGC</h3>
@@ -307,7 +307,7 @@
           <form id="supervisorRegisterForm" class="space-y-3">
             <div><label class="block text-xs font-bold mb-1" for="registerSupervisorName">Họ và tên *</label><input id="registerSupervisorName" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập họ và tên"></div>
             <div><label class="block text-xs font-bold mb-1" for="registerSupervisorPhone">Số điện thoại *</label><input id="registerSupervisorPhone" type="tel" inputmode="tel" autocomplete="tel" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="09xx xxx xxx"></div>
-            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorProject">Dự án quản lý *</label><input id="registerSupervisorProject" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tên dự án quản lý"></div>
+            <div><label class="block text-xs font-bold mb-1" for="registerSupervisorProject">Dự án/Đơn vị/Bộ phận *</label><input id="registerSupervisorProject" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Nhập tên dự án / đơn vị / bộ phận"></div>
             <div><label class="block text-xs font-bold mb-1" for="registerSupervisorPassword">Mật khẩu *</label><input id="registerSupervisorPassword" type="password" minlength="6" autocomplete="new-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
             <button type="submit" class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm">Tạo tài khoản</button>
           </form>
@@ -316,7 +316,19 @@
       </div>
         <div id="managerAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Quản lý phê duyệt</div><p class="text-xs text-slate-500 mt-1 mb-4">Tài khoản xử lý phê duyệt và điều hành đội xe.</p><form id="managerAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="managerAccessPassword">Mật khẩu Quản lý phê duyệt</label><input id="managerAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Quản lý phê duyệt"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Quản lý phê duyệt</button></form></div>
         <div id="systemAdminAccessPanel" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 border border-[#E5E7EB] shadow-md mt-5"><button type="button" onclick="backToAccessRoles()" class="text-xs font-bold text-slate-500 mb-4">← Chọn nhóm truy cập</button><div class="font-display font-extrabold text-xl text-[#111827]">Đăng nhập Admin</div><p class="text-xs text-slate-500 mt-1 mb-4">Quyền quản trị toàn hệ thống.</p><form id="systemAdminAccessForm" class="space-y-3"><div><label class="block text-xs font-bold mb-1" for="systemAdminAccessPassword">Mật khẩu Admin</label><input id="systemAdminAccessPassword" type="password" autocomplete="current-password" required class="w-full px-3.5 py-3 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Mật khẩu Admin"></div><button class="w-full py-3 rounded-xl btn-spa-primary font-display font-bold text-sm" type="submit">Đăng nhập Admin</button></form></div>
-        <p class="text-center text-[11px] text-slate-400 mt-6">SGC Fleet • Phòng TKDV SGC</p>
+        <div id="accessWelcomeBanner" class="text-center mt-9 select-none">
+          <div class="flex items-center justify-center gap-3 sm:gap-4">
+            <span class="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#F5C542]"></span>
+            <span class="text-[#F5C542] text-sm" aria-hidden="true">✦</span>
+            <span class="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#F5C542]"></span>
+          </div>
+          <p class="font-display font-extrabold uppercase text-2xl sm:text-4xl tracking-[0.18em] sm:tracking-[0.25em] mt-2 leading-tight"
+             style="background:linear-gradient(90deg,#9E1422 0%,#C8102E 40%,#D4A017 75%,#9E1422 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(158,20,34,.18));">
+            WELCOME TO SUN GREEN
+          </p>
+          <svg class="mx-auto mt-2 w-40 sm:w-56 h-3" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M2 6 Q 15 0 28 6 T 54 6 T 80 6 T 106 6 T 132 6 T 158 6 T 184 6 T 210 6" stroke="#0EA5E9" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <p class="text-center text-[11px] text-slate-400 mt-4">SGC Fleet • Phòng TKDV SGC</p>
       </div></div>
     </div>
 
@@ -444,7 +456,7 @@
                     </button>
 
                     <button type="button" id="navTabFleet" onclick="switchMainTab('fleet')"
-                        class="shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings-2" class="w-4 h-4"></i>
                         <span>Quản lý xe - Khách hàng</span>
                     </button>
@@ -456,7 +468,11 @@
                     <button type="button" id="navTabProgress" onclick="switchMainTab('progress')"
                         class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="hard-hat" class="w-4 h-4"></i>
-                        <span>Tiến Độ Thi Công</span>
+                        <span>Báo Cáo</span>
+                    </button>
+                    <button type="button" id="navTabAdminRequests" onclick="switchMainTab('adminRequests')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Yêu Cầu Của Admin</span>
+                        <span id="adminRequestsPendingBadge" class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-white font-display text-[11px] font-extrabold">0</span>
                     </button>
                     <button type="button" id="navTabSystem" onclick="switchMainTab('system')" class="hidden shrink-0 py-3.5 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#111827] border-b-[2.5px] border-transparent flex items-center gap-2 transition cursor-pointer">
                         <i data-lucide="settings" class="w-4 h-4"></i><span>Admin</span>
@@ -587,7 +603,7 @@
             </div>
 
             <!-- BẢNG MA TRẬN KHUNG GIỜ 30 PHÚT (07:00 - 17:00) CHO 6 XE -->
-            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
+            <div id="timeMatrixCard" class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2">
@@ -743,7 +759,7 @@
                         <!-- Dự án đăng ký / Đơn vị -->
                         <div>
                             <label id="labelProject" for="inputProject" class="block text-xs font-bold text-[#111827] mb-1.5">
-                                Dự án đăng ký <span class="text-[#9E1422]">*</span>
+                                Dự án/Đơn vị/Bộ phận <span class="text-[#9E1422]">*</span>
                             </label>
                             <input type="text" id="inputProject" required placeholder="VD: DA Bà Nà / Công viên Châu Á"
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm font-medium text-[#111827] focus:bg-white focus:outline-none focus:border-[#9E1422] transition">
@@ -1129,7 +1145,7 @@
                     
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorName">Họ và tên *</label><input id="newSupervisorName" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorPhone">Số điện thoại (dùng để đăng nhập) *</label><input id="newSupervisorPhone" type="tel" inputmode="tel" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
-                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorProject">Dự án quản lý *</label><input id="newSupervisorProject" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1" for="newSupervisorProject">Dự án/Đơn vị/Bộ phận *</label><input id="newSupervisorProject" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1" for="newSupervisorPassword">Mật khẩu *</label><input id="newSupervisorPassword" type="password" minlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm" placeholder="Tối thiểu 6 ký tự"></div>
                     <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl btn-spa-primary font-display font-bold text-sm">+ Tạo tài khoản</button></div>
                   </form>
@@ -1163,6 +1179,27 @@
         </section>
 
         <section id="tabSystem" class="hidden space-y-5 animate-fade-up">
+          <div class="space-y-3">
+            <div>
+              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-violet-700">Trung tâm quản trị</span>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">Danh mục Admin</h2>
+              <p class="text-xs text-slate-500 mt-1">Chọn chức năng quản trị cần sử dụng.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button type="button" onclick="switchMainTab('fleet')" class="group text-left bg-white border border-slate-200 hover:border-violet-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="truck" class="w-6 h-6"></i></div>
+                <div class="font-display font-extrabold text-base text-[#111827]">Quản lý xe và khách hàng</div>
+                <p class="text-xs text-slate-500 mt-1">Quản lý phương tiện, tài xế và tài khoản khách hàng nội bộ.</p>
+                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-violet-700">Mở chức năng <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+              <button type="button" onclick="switchMainTab('adminRequests')" class="group text-left bg-white border border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="clipboard-list" class="w-6 h-6"></i></div>
+                <div class="font-display font-extrabold text-base text-[#111827]">Yêu cầu của Admin</div>
+                <p class="text-xs text-slate-500 mt-1">Theo dõi, quản lý và xác nhận hoàn thành các yêu cầu đặt xe do Admin tạo.</p>
+                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-amber-700">Mở chức năng <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+            </div>
+          </div>
           <div id="systemAdminWelcome" class="bg-white rounded-2xl border border-[#E5E7EB] p-3 sm:p-4 shadow-sm flex items-center gap-3 sm:gap-4">
             <img src="data:image/webp;base64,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" alt="Ảnh đại diện Admin Võ Sĩ Hưng" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#F5C542] shadow-sm shrink-0">
             <div class="min-w-0">
@@ -1170,6 +1207,16 @@
               <h2 class="font-display font-extrabold text-lg sm:text-2xl text-[#111827] mt-0.5">Xin chào admin Võ Sĩ Hưng</h2>
               <p class="text-xs text-slate-500 mt-0.5">Chúc bạn một ngày làm việc hiệu quả.</p>
             </div>
+          </div>
+          <div id="adminPendingCompletionPanel" class="bg-white rounded-2xl border-2 border-amber-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="shrink-0 rounded-xl bg-amber-100 text-amber-700 p-2"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+                <div><h3 class="font-display font-extrabold text-base text-[#111827]">Chuyến chờ xác nhận hoàn thành</h3><p class="text-[11px] text-slate-500 mt-0.5">Các chuyến đã duyệt và đã hết giờ theo lịch nhưng người đăng ký chưa xác nhận. Admin có thể xác nhận hoàn thành và chấm điểm thay.</p></div>
+              </div>
+              <span id="adminPendingCompletionCount" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0 chuyến</span>
+            </div>
+            <div id="adminPendingCompletionList" class="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-2"></div>
           </div>
           <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5 shadow-sm">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1270,9 +1317,84 @@
         </section>
 
         <!-- ===================================================== -->
+        <!-- TAB: QUẢN LÝ YÊU CẦU DO ADMIN TẠO                      -->
+        <!-- ===================================================== -->
+        <section id="tabAdminRequests" class="hidden space-y-5 animate-fade-up">
+          <div class="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Quản lý yêu cầu của Admin</span>
+                <h2 class="font-display font-extrabold text-xl text-[#111827] mt-1">Yêu cầu đặt xe do Admin tạo</h2>
+                <p class="text-xs text-slate-500 mt-1">Theo dõi trạng thái phê duyệt, hủy yêu cầu, xác nhận hoàn thành chuyến cho các phiếu đăng ký do tài khoản Admin tạo.</p>
+              </div>
+              <button type="button" onclick="switchMainTab('calendar'); document.getElementById('bookingFormCard')?.scrollIntoView({behavior:'smooth', block:'start'});" class="px-4 py-2.5 rounded-xl btn-spa-primary font-display font-bold text-xs flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i> Tạo yêu cầu mới</button>
+            </div>
+            <div id="adminRequestsStatusStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="adminRequestsMonth" class="block text-xs font-bold mb-1">Tháng</label><input type="month" id="adminRequestsMonth" onchange="renderAdminRequestsTab()" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+              <div><label for="adminRequestsVehicle" class="block text-xs font-bold mb-1">Xe</label><select id="adminRequestsVehicle" onchange="renderAdminRequestsTab()" class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"><option value="all">Tất cả xe</option></select></div>
+              <div><label for="adminRequestsSearch" class="block text-xs font-bold mb-1">Tìm kiếm</label><input type="text" id="adminRequestsSearch" oninput="renderAdminRequestsTab()" placeholder="Mã phiếu, người sử dụng, dự án, địa điểm..." class="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] text-sm"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="adminRequestsResultCount" class="text-xs font-bold text-slate-500">0 yêu cầu</span>
+              <button type="button" onclick="resetAdminRequestsFilters()" class="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold">Bỏ lọc</button>
+            </div>
+            <div id="adminRequestsList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
         <!-- TAB 5: CẬP NHẬT & BÁO CÁO TIẾN ĐỘ THI CÔNG            -->
         <!-- ===================================================== -->
         <section id="tabProgress" class="hidden space-y-5 animate-fade-up">
+          <div class="space-y-3">
+            <div>
+              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-[#9E1422]">Trung tâm báo cáo</span>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[#111827] mt-1">Danh mục báo cáo</h2>
+              <p class="text-xs text-slate-500 mt-1">Truy cập lịch xe chạy, thống kê giờ xe và báo cáo tiến độ thi công.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button type="button" onclick="switchMainTab('list')" class="group text-left bg-white border border-slate-200 hover:border-sky-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="calendar-days" class="w-6 h-6"></i></div>
+                <div class="font-display font-extrabold text-base text-[#111827]">Lịch xe chạy</div>
+                <p class="text-xs text-slate-500 mt-1">Tra cứu lịch điều phối, trạng thái và thông tin các chuyến xe.</p>
+                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-sky-700">Xem lịch xe <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+              <button type="button" onclick="switchMainTab('hours')" class="group text-left bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3 group-hover:scale-105 transition"><i data-lucide="chart-no-axes-combined" class="w-6 h-6"></i></div>
+                <div class="font-display font-extrabold text-base text-[#111827]">Thống kê giờ xe chạy</div>
+                <p class="text-xs text-slate-500 mt-1">Phân tích giờ hoạt động theo xe, thời gian và dự án.</p>
+                <span class="inline-flex items-center gap-2 mt-4 text-xs font-extrabold text-emerald-700">Xem thống kê <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+            </div>
+          </div>
+          <!-- Bộ chọn dự án dành riêng cho Admin -->
+          <div id="progressProjectChooser" class="hidden space-y-4 animate-fade-up">
+            <div class="text-center py-3">
+              <span class="text-[11px] font-display font-extrabold uppercase tracking-[.18em] text-[#9E1422]">Phân hệ quản trị thi công</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111827] mt-2">Chọn dự án để xem báo cáo</h2>
+              <p class="text-sm text-slate-500 mt-2">Vui lòng chọn một dự án. Báo cáo và dữ liệu cập nhật sẽ được lọc riêng theo dự án đã chọn.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              <button type="button" onclick="selectConstructionProject('Đà Nẵng')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="building-2" class="w-7 h-7"></i></div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Đà Nẵng</div>
+                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Đà Nẵng.</p>
+                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+              <button type="button" onclick="selectConstructionProject('Phú Quốc')" class="group text-left bg-white border-2 border-slate-200 hover:border-[#9E1422] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 group-hover:scale-105 transition"><i data-lucide="palmtree" class="w-7 h-7"></i></div>
+                <div class="font-display font-extrabold text-xl sm:text-2xl text-[#111827]">Phú Quốc</div>
+                <p class="text-sm text-slate-500 mt-2">Xem báo cáo, khối lượng và cập nhật tiến độ thi công dự án Phú Quốc.</p>
+                <span class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-[#9E1422]">Chọn dự án <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+              </button>
+            </div>
+          </div>
+          <div id="progressReportContent" class="hidden space-y-5">
+            <div id="progressProjectToolbar" class="flex items-center justify-between gap-3">
+              <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dự án đang xem</span><div id="progressSelectedProjectLabel" class="font-display font-extrabold text-lg text-[#9E1422]">—</div></div>
+              <button type="button" id="btnChangeProgressProject" onclick="backToConstructionProjects()" class="shrink-0 px-3 py-2 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#9E1422] text-xs font-bold text-[#9E1422]">← Chọn dự án khác</button>
+            </div>
           <!-- Header & Tổng quan chỉ số -->
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5E7EB] shadow-2xs space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -1435,6 +1557,7 @@
               <div id="progressDailyHistoryList" class="space-y-2 max-h-[380px] overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
           </div>
+          </div>
         </section>
     </main>
 
@@ -1483,7 +1606,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div><div class="text-[10px] text-slate-500">Người đăng ký</div><div id="bookingReviewRequester" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
                         <div><div class="text-[10px] text-slate-500">Số điện thoại liên hệ</div><div id="bookingReviewPhone" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
-                        <div class="sm:col-span-2"><div class="text-[10px] text-slate-500">Dự án / Đơn vị</div><div id="bookingReviewProject" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
+                        <div class="sm:col-span-2"><div class="text-[10px] text-slate-500">Dự án/Đơn vị/Bộ phận</div><div id="bookingReviewProject" class="font-semibold text-sm text-slate-900 mt-1 break-words">--</div></div>
                     </div>
                 </div>
                 <div class="rounded-xl border border-slate-200 p-4">
@@ -1589,6 +1712,12 @@
                         <option value="">-- Chọn điểm đánh giá --</option>
                         <option value="10">10 – Xuất sắc</option><option value="9">9 – Rất tốt</option><option value="8">8 – Tốt</option><option value="7">7 – Khá tốt</option><option value="6">6 – Khá</option><option value="5">5 – Trung bình</option><option value="4">4 – Chưa tốt</option><option value="3">3 – Kém</option><option value="2">2 – Rất kém</option><option value="1">1 – Không hài lòng</option>
                     </select>
+                </div>
+                <div id="tripRatingAdminExtra" class="hidden space-y-3">
+                    <div id="tripRatingEarlyWarning" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-[11px] leading-relaxed text-amber-900"><b>Lưu ý:</b> chuyến này chưa kết thúc theo khung giờ đã đăng ký. Chỉ xác nhận khi chắc chắn chuyến đã chạy xong.</div>
+                    <div><label for="tripRatingAdminNote" class="block text-xs font-bold text-[#111827] mb-1">Ghi chú của Admin (không bắt buộc)</label>
+                        <textarea id="tripRatingAdminNote" rows="2" maxlength="300" placeholder="VD: Người đăng ký đã xác nhận qua điện thoại; xe về lúc 16:30..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] text-sm"></textarea>
+                    </div>
                 </div>
                 <div class="flex justify-end gap-2"><button type="button" onclick="closeTripRatingModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Để sau</button><button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Gửi đánh giá &amp; hoàn thành</button></div>
             </form>
@@ -1844,7 +1973,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-display font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
           </div>
           <div>
-            <label for="adminUserProjectInput" class="block font-bold text-[#111827] mb-1">Dự án / Bộ phận phụ trách *</label>
+            <label for="adminUserProjectInput" class="block font-bold text-[#111827] mb-1">Dự án/Đơn vị/Bộ phận *</label>
             <input type="text" id="adminUserProjectInput" required placeholder="VD: DA Hoàng Trà / Hòa Xuân"
               class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] font-bold text-sm text-[#111827] focus:bg-white focus:border-[#9E1422] focus:outline-none">
           </div>
@@ -1954,17 +2083,30 @@
         }
 
 
-        // Quy tắc thời gian đăng ký dành cho khách hàng: chỉ ngày hôm nay trở đi
-        // và chỉ các khung giờ có thời điểm bắt đầu còn ở phía trước.
+        // Quy tắc thời gian đăng ký dành cho khách hàng: hiện cho phép đăng ký bổ sung
+        // cả ngày/giờ đã qua (xem ALLOW_RETROACTIVE_BOOKING bên dưới).
         function isCustomerBookingView() {
             return ['supervisor', 'external_customer'].includes(getActiveUser()?.role);
         }
 
-        function isBookingDateInPast(dateStr) {
+        // Cho phép khách hàng đăng ký bổ sung các ngày/giờ đã qua (đặt false để khóa lại như cũ).
+        const ALLOW_RETROACTIVE_BOOKING = true;
+
+        function isBookingDateReallyPast(dateStr) {
             return dateStr < getLocalDateStr(new Date());
         }
 
+        function isBookingDateInPast(dateStr) {
+            if (ALLOW_RETROACTIVE_BOOKING) return false;
+            return isBookingDateReallyPast(dateStr);
+        }
+
         function isSlotAlreadyStarted(dateStr, slot) {
+            if (ALLOW_RETROACTIVE_BOOKING) return false;
+            return isSlotReallyStarted(dateStr, slot);
+        }
+
+        function isSlotReallyStarted(dateStr, slot) {
             const now = new Date();
             const today = getLocalDateStr(now);
             if (dateStr < today) return true;
@@ -2519,6 +2661,8 @@
             }, 3400);
         }
 
+        function isVehicleReady(v) { return !v || !v.vehicleStatus || v.vehicleStatus === 'active'; }
+        function getVehicleUnavailableText(v) { return 'Không sẵn sàng điều động' + (v && v.unavailableReason ? ' — ' + v.unavailableReason : ''); }
         function getVehicleById(id) {
             return state.vehicles.find(v => v.id === id) || state.vehicles[0];
         }
@@ -2615,7 +2759,7 @@
         function switchMainTab(tab) {
             const role = getActiveUser()?.role;
             if (role === 'driver' && tab !== 'list') tab = 'list';
-            if (role !== 'system_admin' && tab === 'system') tab = 'calendar';
+            if (role !== 'system_admin' && (tab === 'system' || tab === 'adminRequests')) tab = 'calendar';
             if (tab === 'fleet' && role !== 'system_admin') tab = role === 'driver' ? 'list' : 'calendar';
             if (!['manager', 'system_admin', 'admin'].includes(role) && ['approve', 'fleet', 'hours', 'system'].includes(tab)) {
                 tab = role === 'driver' ? 'list' : 'calendar';
@@ -2632,7 +2776,8 @@
                 fleet: { sec: 'tabFleet', btn: 'navTabFleet' },
                 hours: { sec: 'tabHours', btn: 'navTabHours' },
                 progress: { sec: 'tabProgress', btn: 'navTabProgress' },
-                system: { sec: 'tabSystem', btn: 'navTabSystem' }
+                system: { sec: 'tabSystem', btn: 'navTabSystem' },
+                adminRequests: { sec: 'tabAdminRequests', btn: 'navTabAdminRequests' }
             };
             Object.keys(map).forEach(k => {
                 const isActive = k === tab;
@@ -2653,6 +2798,7 @@
             if (tab === 'hours') renderVehicleHoursTab();
             if (tab === 'progress') renderProgressTab();
             if (tab === 'system') renderSystemAdminTab();
+            if (tab === 'adminRequests') renderAdminRequestsTab();
             lucide.createIcons();
         }
 
@@ -2757,6 +2903,12 @@
                 return;
             }
 
+            const pickedVehicle = state.vehicles.find(x => x.id === vehicleId);
+            if (pickedVehicle && !isVehicleReady(pickedVehicle)) {
+                showToast(`${pickedVehicle.name} đang ${getVehicleUnavailableText(pickedVehicle).toLowerCase()}. Vui lòng chọn xe khác.`, 'error');
+                return;
+            }
+
             if (state.selection.vehicleId !== vehicleId) {
                 state.selection = { vehicleId, slots: [slotIndex] };
             } else {
@@ -2788,7 +2940,7 @@
 
         function selectDate(dateStr) {
             if (isCustomerBookingView() && isBookingDateInPast(dateStr)) {
-                showToast('Không thể đăng ký xe cho ngày đã qua. Vui lòng chọn từ hôm nay trở đi.', 'error');
+                showToast('Không thể chọn ngày này.', 'error');
                 return;
             }
             state.selectedDate = dateStr;
@@ -2805,13 +2957,24 @@
             renderDailyTimeGrid();
             renderCalendarQuickApprove();
             updateHeroStats();
-            // Sau khi chọn ngày ở Bước 1, đưa khách hàng thẳng đến Bước 2 chọn giờ.
-            if (isCustomerBookingView()) {
-                requestAnimationFrame(() => {
-                    const matrix = document.getElementById('dailyGridBody')?.closest('.bg-white');
-                    if (matrix) matrix.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
+            // Sau khi chọn ngày ở Bước 1, tự cuộn xuống Bước 2 (chọn xe & khung giờ)
+            // cho mọi tài khoản được đăng ký xe (Khách hàng, Admin...), trừ Tài xế và Quản lý chỉ xem/duyệt.
+            scrollToTimeMatrix();
+        }
+
+        function scrollToTimeMatrix() {
+            const role = getActiveUser()?.role;
+            if (!role || role === 'driver' || role === 'manager') return;
+            if (document.getElementById('tabCalendar')?.classList.contains('hidden')) return;
+            // Chờ bảng giờ render xong rồi mới cuộn; trừ chiều cao thanh tiêu đề dính (sticky header).
+            setTimeout(() => {
+                const matrix = document.getElementById('timeMatrixCard');
+                if (!matrix) return;
+                const header = document.querySelector('header.sticky');
+                const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+                const top = matrix.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }, 80);
         }
 
 
@@ -2939,6 +3102,17 @@
                         `;
                     }
 
+                    // Xe không sẵn sàng điều động: không nhận đăng ký mới (các phiếu cũ vẫn hiển thị ở trên).
+                    if (!isVehicleReady(v)) {
+                        return `
+                            <td class="p-1 border-r border-[#E5E7EB] text-center">
+                                <div title="${escapeHtml(getVehicleUnavailableText(v))}" class="w-full h-11 rounded-lg bg-rose-50 border border-rose-200 text-rose-300 flex items-center justify-center">
+                                    <i data-lucide="ban" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </td>
+                        `;
+                    }
+
                     // Khung giờ đã bắt đầu/đã qua không còn là lựa chọn đăng ký.
                     // Vẫn giữ các ô đã có booking ở phía trên để xem lịch sử/điều phối.
                     if (isCustomerBookingView() && isSlotAlreadyStarted(state.selectedDate, slot)) {
@@ -2983,6 +3157,7 @@
                                 <span class="font-display text-[9px] md:text-[10px] font-bold px-1 py-0.5 rounded bg-[#F8F7F5] border border-[#E5E7EB] text-slate-700 truncate max-w-full md:max-w-[115px]">${escapeHtml(v.plate)}</span>
                                 <span class="text-[9px] md:text-[10px] text-slate-500 truncate max-w-full md:max-w-[85px]">${escapeHtml(v.driver.split(' ').slice(-2).join(' '))}</span>
                             </div>
+                            ${isVehicleReady(v) ? '' : `<div class="mt-1 text-[9px] md:text-[10px] font-bold text-rose-600" title="${escapeHtml(getVehicleUnavailableText(v))}">Không sẵn sàng</div>`}
                         </td>
                         ${cellsHtml}
                     </tr>
@@ -3115,6 +3290,7 @@
                         <div class="flex items-center justify-between gap-1"><span class="text-[9px] uppercase tracking-wide font-bold text-slate-400">Mã xe</span><i data-lucide="truck" class="w-4 h-4 text-[#9E1422]"></i></div>
                         <div class="font-display font-extrabold text-sm text-[#111827] mt-0.5 leading-tight">${escapeHtml(v.name)}</div>
                         <div class="text-[10px] text-slate-500 mt-0.5 truncate">${escapeHtml(v.plate || 'Chưa có biển số')}</div>
+                        ${isVehicleReady(v) ? '' : '<div class="mt-1 text-[10px] font-bold text-rose-600">Không sẵn sàng điều động</div>'}
                         ${notStartedCount > 0 ? `<div class="mt-2 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-extrabold text-white shadow-sm"><span class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white text-rose-700 px-1">${notStartedCount}</span> chuyến chưa chạy</div>` : `<div class="mt-2 text-[10px] font-semibold text-slate-400">Không có chuyến sắp chạy</div>`}
                         <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/80 gap-1"><span class="text-[9px] text-slate-500">${trips.length} chuyến hoàn thành</span><span class="text-[10px] font-extrabold text-amber-600">★ ${avg}</span></div>
                     </button>`;
@@ -3244,7 +3420,7 @@
             const dayTrips = bookings.filter(b=>b.date===selected).sort((a,b)=>Math.min(...(a.slots||[0]))-Math.min(...(b.slots||[0])));
             const detail = document.getElementById('customerCalendarDayDetails');
             const niceDate = selected ? formatDisplayDate(selected) : 'Ngày đã chọn';
-            detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}${b.status==='approved' && isOwnSupervisorBooking(b,getActiveUser()) && isTripTimeFinished(b)?`<button type="button" onclick="openTripRatingModal('${b.id}')" class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#9E1422] px-3 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#7f101b]"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Xác nhận hoàn thành &amp; đánh giá</button>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
+            detail.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-sm font-extrabold text-[#111827]">${niceDate}</h4><span class="text-[11px] font-bold text-slate-500">${dayTrips.length} yêu cầu</span></div>` + (dayTrips.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2">${dayTrips.map(b=>{const v=getVehicleById(b.vehicleId)||{};const label=b.status==='pending'?'Chờ duyệt':b.status==='approved'?'Đã duyệt':b.status==='completed'?'Đã hoàn thành':b.status==='rejected'?'Từ chối':'Đã hủy';const tone=b.status==='pending'?'border-amber-200 bg-amber-50':b.status==='approved'?'border-emerald-200 bg-emerald-50':b.status==='completed'?'border-sky-200 bg-sky-50':'border-rose-200 bg-rose-50';return `<article class="rounded-xl border ${tone} p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#111827]">${escapeHtml(b.dispatchCode||'Yêu cầu xe')}</div><div class="text-[11px] font-bold text-slate-600 mt-0.5">${getSlotRangeText(b.slots)} • ${escapeHtml(v.name||'Chưa phân xe')}</div></div><span class="shrink-0 rounded-full bg-white/80 px-2 py-1 text-[10px] font-extrabold">${label}</span></div><div class="mt-2 text-xs font-semibold text-slate-700">${escapeHtml(b.fromLocation||'—')} ⇄ ${escapeHtml(b.toLocation||'—')}</div><div class="mt-1 text-[11px] text-slate-600">Dự án: ${escapeHtml(b.project||'—')}</div>${b.status==='completed'?`<div class="mt-1 text-[11px] font-bold text-sky-700">Đánh giá: ${Number(b.completionRating)||'—'}/10</div>`:''}${b.status==='approved' && isSystemAdmin()?`<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Admin xác nhận hoàn thành</button>`:''}${b.status==='approved' && isOwnSupervisorBooking(b,getActiveUser()) && isTripTimeFinished(b)?`<button type="button" onclick="openTripRatingModal('${b.id}')" class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#9E1422] px-3 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#7f101b]"><i data-lucide="check-circle-2" class="h-4 w-4"></i> Xác nhận hoàn thành &amp; đánh giá</button>`:''}</article>`}).join('')}</div>` : '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Ngày này chưa có yêu cầu đăng ký xe.</div>');
             lucide.createIcons({ root: detail });
         }
 
@@ -3529,15 +3705,15 @@
                                 </td>
                                 <td class="px-3.5 py-3">
                                     ${renderStatusPill(b.status)}
-                                    ${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${b.completionRating}/10</div>` : ''}
+                                    ${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">Đánh giá ${Number(b.completionRating) || '—'}/10${b.completionConfirmedByAdmin ? ' • Admin xác nhận' : ''}</div>` : ''}
                                     ${b.status === 'rejected' ? `<div class="mt-1.5 max-w-[260px] whitespace-normal rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-2 text-[11px] leading-relaxed text-rose-800"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason || 'Quản lý phê duyệt chưa cung cấp lý do.')}</div>` : ''}
                                 </td>
                                 <td class="px-3.5 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5">
                                         ${isSystemAdmin() && b.status === 'approved' ? `
-                                            <button type="button" onclick="${b.isExceptionBooking === true ? `openAdminExceptionRatingModal('${b.id}')` : `adminCompleteBooking('${b.id}')`}" title="Admin xác nhận hoàn thành chuyến"
+                                            <button type="button" onclick="openAdminCompletionModal('${b.id}')" title="Admin xác nhận hoàn thành chuyến"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer">
-                                                <i data-lucide="${b.isExceptionBooking === true ? 'star' : 'check-circle-2'}" class="w-3.5 h-3.5"></i> ${b.isExceptionBooking === true ? 'Xác nhận & đánh giá' : 'Xác nhận hoàn thành'}
+                                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành
                                             </button>
                                         ` : ''}
                                         ${b.status === 'approved' && isOwnSupervisorBooking(b, activeUser) && isTripTimeFinished(b) ? `
@@ -3639,17 +3815,19 @@
             _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver', isExt = role === 'external_customer';
             document.getElementById('navTabCalendar').classList.toggle('hidden', driver);
             document.getElementById('navTabApprove').classList.toggle('hidden', !admin || systemAdmin);
-            document.getElementById('navTabFleet').classList.toggle('hidden', !systemAdmin);
-            document.getElementById('navTabHours').classList.toggle('hidden', !admin);
+            document.getElementById('navTabFleet').classList.add('hidden');
+            document.getElementById('navTabHours').classList.add('hidden');
             document.getElementById('navTabProgress').classList.toggle('hidden', !(systemAdmin || role === 'manager'));
             document.getElementById('navTabSystem').classList.toggle('hidden', !systemAdmin);
+            document.getElementById('navTabAdminRequests').classList.add('hidden');
+            document.getElementById('navTabList').classList.toggle('hidden', systemAdmin || role === 'manager' || role === 'admin');
             const listLabel = document.querySelector('#navTabList span');
             if (listLabel) listLabel.textContent = role === 'supervisor' ? 'Quản Lý Yêu Cầu Của Tôi' : isExt ? 'Xem Phê Duyệt' : 'Lịch xe chạy';
             document.getElementById('bookingFormCard').classList.toggle('hidden', driver || role === 'manager');
             document.getElementById('headerAdminStatusBtn').classList.toggle('hidden', !u);
             const exp = Array.from(document.querySelectorAll("#tabList button")).find(el => el.getAttribute("onclick") === "exportBookingsCSV('all')"); if (exp) exp.classList.toggle("hidden", driver || isExt);
             document.getElementById('btnExportFilteredVehicle').classList.toggle('hidden', driver || isExt);
-            ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); el.readOnly = role === 'supervisor'; el.classList.toggle('opacity-75', role === 'supervisor'); });
+            ['inputRequester','inputRequesterPhone','inputProject'].forEach(id => { const el=document.getElementById(id); const lock = role === 'supervisor'; if (el.readOnly && !lock) el.value = ''; el.readOnly = lock; el.classList.toggle('opacity-75', lock); el.classList.toggle('cursor-not-allowed', lock); });
 
             // Configure labels & required attributes for External Customer vs Internal Roles
             const lblReq = document.getElementById('labelRequester');
@@ -3682,8 +3860,8 @@
                 if (inpReq) inpReq.placeholder = 'Họ và tên người đặt';
                 if (lblPhone) lblPhone.innerHTML = 'SĐT liên hệ';
                 if (inpPhone) { inpPhone.required = false; inpPhone.placeholder = 'VD: 0905 xxx xxx'; }
-                if (lblProj) lblProj.innerHTML = 'Dự án đăng ký <span class="text-[#9E1422]">*</span>';
-                if (inpProj) inpProj.placeholder = 'VD: DA Bà Nà / Công viên Châu Á';
+                if (lblProj) lblProj.innerHTML = 'Dự án/Đơn vị/Bộ phận <span class="text-[#9E1422]">*</span>';
+                if (inpProj) inpProj.placeholder = 'VD: DA Bà Nà / Công viên Châu Á / Phòng TKDV';
                 if (lblFrom) lblFrom.innerHTML = 'Địa điểm đi <span class="text-[#9E1422]">*</span>';
                 if (lblTo) lblTo.innerHTML = 'Địa điểm tới <span class="text-[#9E1422]">*</span>';
                 if (lblPurpose) lblPurpose.innerHTML = 'Mục đích sử dụng <span class="text-[#9E1422]">*</span>';
@@ -3816,6 +3994,7 @@
                         <div class="space-y-2.5">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
+                                    ${b.isRetroactive ? '<div class="inline-flex mb-1 px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 border border-violet-300 text-[10px] font-extrabold uppercase">Đăng ký bổ sung (giờ đã qua)</div>' : ''}
                                     <div class="font-display font-extrabold text-base text-[#111827]">${escapeHtml(v.name)} • <span class="text-[#9E1422]">${escapeHtml(v.plate)}</span> ${b.isExternalCustomer ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-[#9E1422] border border-[#9E1422]/25 text-[10px] font-extrabold uppercase">Khách ngoài CTy</span>' : ''}</div>
                                     <div class="text-xs font-bold text-slate-600 mt-0.5">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}</div>
                                 </div>
@@ -3847,7 +4026,7 @@
                                     class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                                     <i data-lucide="check-circle-2" class="w-4 h-4"></i> Admin xác nhận hoàn thành
                                 </button>` : ''}
-                                <button type="button" onclick="openRejectModal('${b.id}')'"
+                                <button type="button" onclick="openRejectModal('${b.id}')"
                                     class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
                                     Thu hồi
                                 </button>
@@ -3931,40 +4110,38 @@
 
         let tripRatingAdminMode = false;
 
-        function openAdminExceptionRatingModal(bookingId) {
-            if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận và đánh giá yêu cầu ngoại lệ.', 'error'); return; }
+        // Admin hệ thống xác nhận hoàn thành cho mọi chuyến đã duyệt (kể cả chuyến ngoại lệ).
+        // Điểm đánh giá là bắt buộc vì thống kê giờ xe / điểm phục vụ chỉ tính chuyến có đánh giá.
+        function openAdminCompletionModal(bookingId) {
+            if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận hoàn thành chuyến.', 'error'); return; }
             const b = state.bookings.find(x => x.id === bookingId);
-            if (!b || b.status !== 'approved' || b.isExceptionBooking !== true) {
-                showToast('Chỉ yêu cầu ngoại lệ đã được duyệt mới có thể được Admin xác nhận hoàn thành và đánh giá.', 'error');
+            if (!b || b.status !== 'approved') {
+                showToast('Chỉ chuyến đã được duyệt mới có thể được Admin xác nhận hoàn thành.', 'error');
                 return;
             }
             const v = getVehicleById(b.vehicleId) || {};
+            const isException = b.isExceptionBooking === true;
+            const finished = isTripTimeFinished(b);
             tripRatingAdminMode = true;
             document.getElementById('tripRatingBookingId').value = bookingId;
             document.getElementById('tripRatingScore').value = '';
-            document.querySelector('#tripRatingModal h3').textContent = 'Admin xác nhận & đánh giá chuyến ngoại lệ';
-            document.getElementById('tripRatingDescription').textContent = `YÊU CẦU NGOẠI LỆ • ${b.dispatchCode || b.id} • ${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} • ${b.project || ''}. Admin xác nhận chuyến đã hoàn thành và ghi nhận điểm đánh giá từ 1–10.`;
+            document.getElementById('tripRatingAdminNote').value = '';
+            document.getElementById('tripRatingAdminExtra').classList.remove('hidden');
+            document.getElementById('tripRatingEarlyWarning').classList.toggle('hidden', finished);
+            document.querySelector('#tripRatingModal h3').textContent = isException ? 'Admin xác nhận & đánh giá chuyến ngoại lệ' : 'Admin xác nhận hoàn thành chuyến xe';
+            document.getElementById('tripRatingDescription').textContent = `${isException ? 'YÊU CẦU NGOẠI LỆ • ' : ''}${b.dispatchCode || b.id} • ${v.name || 'Phương tiện'} • ${formatDisplayDate(b.date)} (${getSlotRangeText(b.slots)}) • Người đăng ký: ${b.requester || '—'} • ${b.project || ''}. Admin xác nhận chuyến đã hoàn thành thay người đăng ký và ghi nhận điểm đánh giá 1–10.`;
             document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Lưu đánh giá & xác nhận hoàn thành';
             document.getElementById('tripRatingModal').classList.remove('hidden');
             lucide.createIcons();
         }
+        // Giữ tên cũ để tương thích với các nút/đoạn mã đang gọi.
+        function openAdminExceptionRatingModal(bookingId) { openAdminCompletionModal(bookingId); }
+        function adminCompleteBooking(id) { openAdminCompletionModal(id); }
 
-        async function adminCompleteBooking(id) {
-            if (!isSystemAdmin()) { showToast('Chỉ Admin hệ thống mới có quyền xác nhận hoàn thành chuyến.', 'error'); return; }
-            const booking = state.bookings.find(x => x.id === id);
-            if (!booking || booking.status !== 'approved') { showToast('Chỉ chuyến đã được duyệt mới có thể xác nhận hoàn thành.', 'error'); return; }
-            if (booking.isExceptionBooking === true) { openAdminExceptionRatingModal(id); return; }
-            const vehicle = getVehicleById(booking.vehicleId) || {};
-            const code = booking.dispatchCode || booking.id;
-            if (!confirm(`Admin xác nhận chuyến ${code} – ${vehicle.name || 'phương tiện'} ngày ${formatDisplayDate(booking.date)} đã hoàn thành?`)) return;
-            booking.status = 'completed';
-            booking.completedAt = new Date().toISOString();
-            booking.completedBy = getActiveUser()?.name || 'Admin';
-            booking.completionConfirmedByAdmin = true;
-            addAuditLog('Admin xác nhận hoàn thành chuyến xe', `${code} • ${booking.requester || ''}`);
-            renderAll();
-            const saved = await pushStateToCloud();
-            showToast(saved ? 'Admin đã xác nhận hoàn thành chuyến xe.' : 'Đã cập nhật hoàn thành tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+        function getTripsAwaitingAdminCompletion() {
+            return state.bookings
+                .filter(b => b && b.status === 'approved' && isTripTimeFinished(b))
+                .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Math.min(...(a.slots || [0])) - Math.min(...(b.slots || [0])));
         }
 
         function isTripTimeFinished(booking) {
@@ -3984,6 +4161,7 @@
             }
             const v = getVehicleById(b.vehicleId) || {};
             tripRatingAdminMode = false;
+            document.getElementById('tripRatingAdminExtra').classList.add('hidden');
             document.querySelector('#tripRatingModal h3').textContent = 'Xác nhận hoàn thành chuyến xe';
             document.querySelector('#tripRatingForm button[type="submit"]').textContent = 'Gửi đánh giá & hoàn thành';
             document.getElementById('tripRatingBookingId').value = bookingId;
@@ -4000,10 +4178,13 @@
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
             if (tripRatingAdminMode) {
-                if (!isSystemAdmin() || !b || b.status !== 'approved' || b.isExceptionBooking !== true || !Number.isInteger(score) || score < 1 || score > 10) {
-                    showToast('Không thể xác nhận yêu cầu ngoại lệ. Vui lòng kiểm tra quyền Admin và điểm đánh giá.', 'error');
+                if (!isSystemAdmin() || !b || b.status !== 'approved' || !Number.isInteger(score) || score < 1 || score > 10) {
+                    showToast('Không thể xác nhận hoàn thành. Vui lòng kiểm tra quyền Admin, trạng thái chuyến và điểm đánh giá.', 'error');
                     return;
                 }
+                const note = (document.getElementById('tripRatingAdminNote').value || '').trim().slice(0, 300);
+                const early = !isTripTimeFinished(b);
+                const isException = b.isExceptionBooking === true;
                 b.status = 'completed';
                 b.completionRating = score;
                 b.completedAt = new Date().toISOString();
@@ -4011,12 +4192,15 @@
                 b.completionConfirmedByAdmin = true;
                 b.completionRatedByAdmin = true;
                 b.completionRatingBy = user?.name || 'Admin';
-                addAuditLog('Admin xác nhận hoàn thành & đánh giá yêu cầu ngoại lệ', `${b.dispatchCode || b.id} • ${b.requester || ''} • Đánh giá ${score}/10`);
+                if (note) b.completionAdminNote = note; else delete b.completionAdminNote;
+                if (early) b.completionConfirmedEarly = true;
+                addAuditLog(isException ? 'Admin xác nhận hoàn thành & đánh giá yêu cầu ngoại lệ' : 'Admin xác nhận hoàn thành chuyến xe',
+                    `${b.dispatchCode || b.id} • ${b.requester || ''} • Đánh giá ${score}/10${early ? ' • xác nhận trước giờ kết thúc' : ''}${note ? ' • Ghi chú: ' + note : ''}`);
                 tripRatingAdminMode = false;
                 closeTripRatingModal();
                 renderAll();
                 const saved = await pushStateToCloud();
-                showToast(saved ? `Admin đã xác nhận hoàn thành yêu cầu ngoại lệ và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
+                showToast(saved ? `Admin đã xác nhận hoàn thành chuyến ${b.dispatchCode || ''} và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
                 return;
             }
             if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
@@ -4054,6 +4238,8 @@
                     <div><strong>Mục đích:</strong> ${escapeHtml(b.purpose)}</div>
                     ${b.rejectReason ? `<div class="text-rose-700"><strong>Lý do từ chối:</strong> ${escapeHtml(b.rejectReason)}</div>` : ''}
                     ${b.cancelReason ? `<div class="text-amber-700"><strong>Lý do hủy:</strong> ${escapeHtml(b.cancelReason)}</div>` : ''}
+                    ${b.status === 'completed' ? `<div class="pt-1.5 mt-1.5 border-t border-[#E5E7EB] text-sky-800"><strong>Hoàn thành:</strong> ${b.completedAt ? escapeHtml(new Date(b.completedAt).toLocaleString('vi-VN')) : '—'} • bởi ${escapeHtml(b.completedBy || '—')}${b.completionConfirmedByAdmin ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px] font-bold">Admin xác nhận</span>' : ''}${b.completionConfirmedEarly ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Trước giờ kết thúc</span>' : ''}</div>` : ''}
+                    ${b.completionAdminNote ? `<div class="text-slate-700"><strong>Ghi chú Admin:</strong> ${escapeHtml(b.completionAdminNote)}</div>` : ''}
                 </div>
             `;
 
@@ -4073,8 +4259,8 @@
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) && isTripTimeFinished(b) ? `
                     <button type="button" onclick="closeDetailModal(); openTripRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Hoàn thành &amp; đánh giá</button>
                 ` : ''}
-                ${isSystemAdmin() && b.status === 'approved' && b.isExceptionBooking === true ? `
-                    <button type="button" onclick="closeDetailModal(); openAdminExceptionRatingModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i data-lucide="star" class="w-3.5 h-3.5 inline"></i> Admin xác nhận &amp; đánh giá</button>
+                ${isSystemAdmin() && b.status === 'approved' ? `
+                    <button type="button" onclick="closeDetailModal(); openAdminCompletionModal('${b.id}');" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 inline"></i> Admin xác nhận hoàn thành</button>
                 ` : ''}
                 ${b.status === 'approved' && isOwnSupervisorBooking(b, getActiveUser()) ? `
                     <button type="button" onclick="deleteOwnApprovedBooking('${b.id}')"
@@ -4109,7 +4295,8 @@
         function openSupervisorCancelModal(id) {
             const b = state.bookings.find(x => x.id === id);
             const user = getActiveUser();
-            if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+            const adminOwn = canAdminCancelOwnRequest(b);
+            if (!b || (!adminOwn && (b.status !== 'pending' || !isOwnSupervisorBooking(b, user)))) {
                 showToast('Chỉ Khách hàng tạo phiếu mới được hủy yêu cầu đang chờ duyệt.', 'error');
                 return;
             }
@@ -4150,6 +4337,49 @@
             document.getElementById('addVehicleModal').classList.add('hidden');
         }
 
+        function fleetStatusPanelHtml(v) {
+            const ready = isVehicleReady(v);
+            const btn = (isReadyBtn) => {
+                const active = ready === isReadyBtn;
+                const on = isReadyBtn ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600';
+                const off = isReadyBtn ? 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-400';
+                return `<button type="button" onclick="setFleetVehicleReady('${v.id}', ${isReadyBtn})" aria-pressed="${active}" class="py-2 rounded-lg text-xs font-display font-bold border transition cursor-pointer ${active ? on : off}">${isReadyBtn ? 'Sẵn sàng' : 'Không sẵn sàng'}</button>`;
+            };
+            return `
+                <div class="rounded-xl border ${ready ? 'border-emerald-200 bg-emerald-50/60' : 'border-rose-200 bg-rose-50/60'} p-3 space-y-2">
+                    <div class="text-[11px] font-display font-extrabold uppercase tracking-wide text-slate-600">Trạng thái điều động</div>
+                    <div class="grid grid-cols-2 gap-2">${btn(true)}${btn(false)}</div>
+                    <input type="text" id="fleet-reason-${v.id}" value="${escapeHtml(v.unavailableReason || '')}" placeholder="Lý do không sẵn sàng (VD: bảo dưỡng, hỏng hóc...)"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs">
+                    ${ready ? '<p class="text-[10px] text-slate-500">Xe đang nhận đăng ký bình thường.</p>' : '<p class="text-[10px] text-rose-700">Xe đang bị chặn đăng ký mới. Các phiếu đã có vẫn giữ nguyên.</p>'}
+                </div>`;
+        }
+
+        async function setFleetVehicleReady(vehicleId, ready) {
+            if (!isFleetAdminUnlocked()) {
+                showToast('Chỉ tài khoản Admin mới được đổi trạng thái xe.', 'error');
+                return;
+            }
+            const v = state.vehicles.find(x => x.id === vehicleId);
+            if (!v) return;
+            const reasonEl = document.getElementById(`fleet-reason-${vehicleId}`);
+            const reason = ready ? '' : (reasonEl ? reasonEl.value.trim() : '');
+            if (!ready) {
+                const today = getLocalDateStr();
+                const upcoming = state.bookings.filter(b => b.vehicleId === vehicleId && b.date >= today && (b.status === 'pending' || b.status === 'approved')).length;
+                if (upcoming > 0 && !confirm(`${v.name} còn ${upcoming} phiếu chưa thực hiện. Đặt "Không sẵn sàng" sẽ chặn đăng ký mới nhưng không hủy các phiếu này. Tiếp tục?`)) return;
+            }
+            v.vehicleStatus = ready ? 'active' : (v.vehicleStatus === 'maintenance' ? 'maintenance' : 'inactive');
+            v.unavailableReason = reason;
+            v.statusUpdatedAt = new Date().toISOString();
+            if (!ready && state.selection.vehicleId === vehicleId) { state.selection = { vehicleId: '', slots: [] }; syncSelectionToFormUI(); }
+            addAuditLog(ready ? 'Xe sẵn sàng điều động' : 'Xe không sẵn sàng điều động', `${v.name} • ${v.plate}${reason ? ' • ' + reason : ''}`);
+            await pushStateToCloud();
+            renderAll();
+            renderFleetTab();
+            showToast(ready ? `${v.name} đã sẵn sàng điều động.` : `${v.name} đã chuyển sang không sẵn sàng điều động.`, ready ? 'success' : 'info');
+        }
+
         function renderFleetTab() {
             const lockScreen = document.getElementById('fleetLockScreen');
             const panel = document.getElementById('fleetDashboardPanel');
@@ -4177,7 +4407,7 @@
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-display font-extrabold text-base text-[#111827] truncate">${escapeHtml(v.name)}</h3>
-                                <span class="text-[11px] font-semibold text-emerald-700">Sẵn sàng điều động</span>
+                                ${isVehicleReady(v) ? '<span class="text-[11px] font-semibold text-emerald-700">Sẵn sàng điều động</span>' : '<span class="text-[11px] font-semibold text-rose-700">Không sẵn sàng điều động</span>'}
                             </div>
                         </div>
                         <button type="button" onclick="deleteFleetVehicle('${v.id}')" title="Xóa xe này khỏi danh mục"
@@ -4185,6 +4415,8 @@
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
+
+                    ${fleetStatusPanelHtml(v)}
 
                     <div class="space-y-2.5 text-xs">
                         <div>
@@ -4322,6 +4554,9 @@
             v.inspectionExpiry = document.getElementById(`fleet-inspection-${vehicleId}`).value;
             v.insuranceExpiry = document.getElementById(`fleet-insurance-${vehicleId}`).value;
             v.vehicleStatus = document.getElementById(`fleet-status-${vehicleId}`).value;
+            const reasonInput = document.getElementById(`fleet-reason-${vehicleId}`);
+            v.unavailableReason = isVehicleReady(v) ? '' : (reasonInput ? reasonInput.value.trim() : (v.unavailableReason || ''));
+            v.statusUpdatedAt = new Date().toISOString();
             v.documentNote = document.getElementById(`fleet-docnote-${vehicleId}`).value.trim();
 
             addAuditLog('Cập nhật thông tin đội xe', `${v.name} • ${v.plate}`);
@@ -4564,6 +4799,131 @@
             const status = document.getElementById('systemStatusFilter')?.value || 'all';
             return [...state.bookings].filter(b => (!from || b.date >= from) && (!to || b.date <= to) && (status === 'all' || b.status === status)).sort((a,b) => (b.date || '').localeCompare(a.date || '') || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
         }
+        // ---------- Quản lý yêu cầu do Admin tạo ----------
+        state.adminRequestsStatus = state.adminRequestsStatus || 'all';
+        function isAdminCreatedBooking(b) {
+            return Boolean(b && (b.createdByRole === 'system_admin' || b.isExceptionBooking === true));
+        }
+        function canAdminCancelOwnRequest(b) {
+            return Boolean(isSystemAdmin() && isAdminCreatedBooking(b) && (b.status === 'pending' || b.status === 'approved'));
+        }
+        function getAdminCreatedBookings() {
+            return state.bookings.filter(isAdminCreatedBooking);
+        }
+        function updateAdminRequestsBadge() {
+            const badge = document.getElementById('adminRequestsPendingBadge');
+            if (!badge) return;
+            const n = isSystemAdmin() ? getAdminCreatedBookings().filter(b => b.status === 'pending' || (b.status === 'approved' && isTripTimeFinished(b))).length : 0;
+            badge.textContent = n;
+            badge.classList.toggle('hidden', n === 0);
+        }
+        function setAdminRequestsStatus(key) { state.adminRequestsStatus = key; renderAdminRequestsTab(); }
+        function resetAdminRequestsFilters() {
+            state.adminRequestsStatus = 'all';
+            ['adminRequestsMonth', 'adminRequestsSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            const vSel = document.getElementById('adminRequestsVehicle'); if (vSel) vSel.value = 'all';
+            renderAdminRequestsTab();
+        }
+        function renderAdminRequestsTab() {
+            if (!isSystemAdmin()) return;
+            const listEl = document.getElementById('adminRequestsList');
+            if (!listEl) return;
+            const vSel = document.getElementById('adminRequestsVehicle');
+            if (vSel) {
+                const cur = vSel.value || 'all';
+                vSel.innerHTML = '<option value="all">Tất cả xe</option>' + state.vehicles.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name || '')} (${escapeHtml(v.plate || '')})</option>`).join('');
+                vSel.value = [...vSel.options].some(o => o.value === cur) ? cur : 'all';
+            }
+            const month = document.getElementById('adminRequestsMonth')?.value || '';
+            const vehicle = vSel?.value || 'all';
+            const q = (document.getElementById('adminRequestsSearch')?.value || '').trim().toLowerCase();
+            const scoped = getAdminCreatedBookings().filter(b => {
+                if (month && !(b.date || '').startsWith(month)) return false;
+                if (vehicle !== 'all' && b.vehicleId !== vehicle) return false;
+                if (q) {
+                    const v = getVehicleById(b.vehicleId) || {};
+                    const hay = `${b.dispatchCode || ''} ${b.requester || ''} ${b.requesterPhone || ''} ${b.project || ''} ${b.fromLocation || ''} ${b.toLocation || ''} ${b.purpose || ''} ${v.name || ''} ${v.plate || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+            const cnt = k => k === 'all' ? scoped.length : scoped.filter(b => b.status === k).length;
+            const cur = state.adminRequestsStatus || 'all';
+            const items = [
+                { key: 'all', label: 'Tất cả yêu cầu', on: 'bg-[#111827] text-white border-[#111827]', off: 'bg-[#F8F7F5] text-[#111827] border-[#E5E7EB] hover:border-[#111827]/40' },
+                { key: 'pending', label: 'Đang xử lý', on: 'bg-amber-600 text-white border-amber-600', off: 'bg-amber-50/70 text-amber-900 border-amber-200 hover:border-amber-400' },
+                { key: 'approved', label: 'Đã duyệt / Chờ hoàn thành', on: 'bg-emerald-700 text-white border-emerald-700', off: 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:border-emerald-400' },
+                { key: 'completed', label: 'Đã hoàn thành', on: 'bg-sky-700 text-white border-sky-700', off: 'bg-sky-50 text-sky-900 border-sky-200 hover:border-sky-400' },
+                { key: 'cancelled', label: 'Đã hủy', on: 'bg-slate-700 text-white border-slate-700', off: 'bg-slate-100/80 text-slate-700 border-slate-300 hover:border-slate-400' },
+                { key: 'rejected', label: 'Từ chối', on: 'bg-[#9E1422] text-white border-[#9E1422]', off: 'bg-[#FDF2F3] text-[#9E1422] border-[#9E1422]/25 hover:border-[#9E1422]' }
+            ];
+            document.getElementById('adminRequestsStatusStrip').innerHTML = items.map(it => `
+                <button type="button" onclick="setAdminRequestsStatus('${it.key}')" class="px-3 py-2.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2 ${cur === it.key ? it.on + ' shadow-xs' : it.off}">
+                    <span class="text-xs font-bold leading-tight">${it.label}</span>
+                    <span class="px-2 py-0.5 rounded-md font-display font-extrabold text-xs ${cur === it.key ? 'bg-white/25 text-white' : 'bg-white text-slate-700 border border-slate-200'}">${cnt(it.key)}</span>
+                </button>`).join('');
+            const list = scoped
+                .filter(b => cur === 'all' || b.status === cur)
+                .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Math.min(...(b.slots || [0])) - Math.min(...(a.slots || [0])));
+            document.getElementById('adminRequestsResultCount').textContent = `${list.length} yêu cầu`;
+            listEl.innerHTML = list.length ? list.map(b => {
+                const v = getVehicleById(b.vehicleId) || {};
+                const ended = b.status === 'approved' && isTripTimeFinished(b);
+                return `<article class="rounded-2xl border ${ended ? 'border-amber-300 bg-amber-50/40' : 'border-[#E5E7EB] bg-white'} p-4 shadow-2xs flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-sm text-[#9E1422]">${escapeHtml(b.dispatchCode || b.id)}${b.isExceptionBooking === true ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px] align-middle">Ngoại lệ</span>' : ''}</div>
+                            <div class="mt-1 text-sm font-extrabold text-[#111827]">${escapeHtml(formatDisplayDate(b.date))} <span class="text-[#9E1422]">• ${escapeHtml(getSlotRangeText(b.slots))}</span></div>
+                        </div>
+                        <div class="shrink-0 text-right">${renderStatusPill(b.status)}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#F8F7F5] border border-[#E5E7EB] p-3 text-[11px] leading-5 text-slate-700 space-y-0.5">
+                        <div><b>Xe:</b> ${escapeHtml(v.name || '—')} (${escapeHtml(v.plate || '')}) • TX: ${escapeHtml(v.driver || '—')}</div>
+                        <div><b>Người sử dụng:</b> ${escapeHtml(b.requester || '—')}${b.requesterPhone ? ' • ' + escapeHtml(b.requesterPhone) : ''}</div>
+                        <div><b>Dự án:</b> ${escapeHtml(b.project || '—')}</div>
+                        <div><b>Hành trình:</b> ${escapeHtml(b.fromLocation || '')} ⇄ ${escapeHtml(b.toLocation || '')}</div>
+                        ${b.purpose ? `<div class="line-clamp-2"><b>Mục đích:</b> ${escapeHtml(b.purpose)}</div>` : ''}
+                    </div>
+                    ${ended ? '<div class="text-[11px] font-bold text-amber-800">⚠ Chuyến đã kết thúc theo lịch – chờ xác nhận hoàn thành.</div>' : ''}
+                    ${b.status === 'completed' ? `<div class="text-[11px] font-bold text-sky-700">★ Đánh giá ${Number(b.completionRating) || '—'}/10${b.completionAdminNote ? ' • ' + escapeHtml(b.completionAdminNote) : ''}</div>` : ''}
+                    ${b.status === 'rejected' ? `<div class="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-2 text-[11px] text-rose-800"><b>Lý do từ chối:</b> ${escapeHtml(b.rejectReason || 'Không có lý do.')}</div>` : ''}
+                    ${b.status === 'cancelled' && b.cancelReason ? `<div class="rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-2 text-[11px] text-slate-700"><b>Lý do hủy:</b> ${escapeHtml(b.cancelReason)}</div>` : ''}
+                    <div class="flex flex-wrap justify-end gap-1.5 pt-2 border-t border-[#E5E7EB]">
+                        <button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">Chi tiết</button>
+                        ${b.status === 'approved' ? `<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành</button>` : ''}
+                        ${canAdminCancelOwnRequest(b) ? `<button type="button" onclick="openSupervisorCancelModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FDF2F3] hover:bg-[#9E1422] text-[#9E1422] hover:text-white border border-[#9E1422]/25 text-[11px] font-bold transition"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Hủy yêu cầu</button>` : ''}
+                        <button type="button" onclick="deleteBooking('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-200 text-[11px] font-bold transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa</button>
+                    </div>
+                </article>`;
+            }).join('') : `<div class="lg:col-span-2 rounded-xl border border-dashed border-slate-300 bg-[#F8F7F5] p-6 text-center text-sm text-slate-500">${getAdminCreatedBookings().length ? 'Không có yêu cầu phù hợp bộ lọc.' : 'Admin chưa tạo yêu cầu đặt xe nào. Bấm “Tạo yêu cầu mới” để đăng ký.'}</div>`;
+            updateAdminRequestsBadge();
+            lucide.createIcons();
+        }
+
+        function renderAdminPendingCompletionPanel() {
+            const list = document.getElementById('adminPendingCompletionList');
+            const countEl = document.getElementById('adminPendingCompletionCount');
+            if (!list || !countEl) return;
+            const trips = getTripsAwaitingAdminCompletion();
+            countEl.textContent = `${trips.length} chuyến`;
+            countEl.className = trips.length ? 'px-2.5 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold' : 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+            list.innerHTML = trips.length ? trips.map(b => {
+                const v = getVehicleById(b.vehicleId) || {};
+                return `<article class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0 text-xs">
+                        <div class="font-display font-extrabold text-[#9E1422]">${escapeHtml(b.dispatchCode || b.id)}${b.isExceptionBooking === true ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 text-[10px]">Ngoại lệ</span>' : ''}</div>
+                        <div class="font-bold text-[#111827] mt-0.5">${escapeHtml(formatDisplayDate(b.date))} • ${escapeHtml(getSlotRangeText(b.slots))}</div>
+                        <div class="text-slate-600 mt-0.5 truncate">${escapeHtml(v.name || '')} (${escapeHtml(v.plate || '')}) • ${escapeHtml(b.requester || '—')} • ${escapeHtml(b.project || '')}</div>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">Chi tiết</button>
+                        <button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Xác nhận hoàn thành</button>
+                    </div>
+                </article>`;
+            }).join('') : '<div class="lg:col-span-2 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/50 p-4 text-center text-xs font-bold text-emerald-700">Không có chuyến nào đang chờ xác nhận hoàn thành.</div>';
+            lucide.createIcons();
+        }
+
         function renderSystemAdminTab() {
             if (!isSystemAdmin()) return;
             const body = document.getElementById('systemBookingsBody');
@@ -4573,8 +4933,9 @@
                 const v = getVehicleById(b.vehicleId), range = getSlotRangeText(b.slots);
                 const route = `${b.fromLocation || ''} → ${b.toLocation || ''}`;
                 const purpose = b.purpose || '';
-                return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}</td><td class="p-3"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button></td></tr>`;
+                return `<tr><td class="p-3 whitespace-nowrap"><b>${escapeHtml(formatDisplayDate(b.date))}</b><div class="text-slate-500 mt-1">${escapeHtml(range)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.dispatchCode || b.id)}</div></td><td class="p-3"><b>${escapeHtml(b.requester || '')}</b><div class="text-slate-500">${escapeHtml(b.requesterPhone || '')}</div></td><td class="p-3">${escapeHtml(b.project || '')}</td><td class="p-3"><b>${escapeHtml(v.name || '')}</b><div class="text-slate-500">${escapeHtml(v.driver || '')} • ${escapeHtml(v.plate || '')}</div></td><td class="p-3"><div>${escapeHtml(route)}</div><div class="text-slate-500 mt-1">${escapeHtml(purpose)}</div></td><td class="p-3">${renderStatusPill(b.status)}${b.status === 'completed' ? `<div class="text-[10px] font-bold text-sky-700 mt-1">★ ${Number(b.completionRating) || '—'}/10${b.completionConfirmedByAdmin ? ' • Admin xác nhận' : ''}</div>` : ''}</td><td class="p-3"><div class="flex flex-wrap gap-1.5"><button type="button" onclick="openDetailModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">Chi tiết</button>${b.status === 'approved' ? `<button type="button" onclick="openAdminCompletionModal('${b.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Hoàn thành</button>` : ''}</div></td></tr>`;
             }).join('') : '<tr><td colspan="7" class="p-6 text-center text-slate-400">Không có phiếu phù hợp bộ lọc.</td></tr>';
+            renderAdminPendingCompletionPanel();
             const userBody = document.getElementById('systemUserManagementBody');
             if (userBody) {
                 const uQuery = (document.getElementById('sysUserSearchInput')?.value || '').trim().toLowerCase();
@@ -4865,6 +5226,8 @@
             if (!document.getElementById('tabHours').classList.contains('hidden')) renderVehicleHoursTab();
             if (!document.getElementById('tabProgress').classList.contains('hidden')) renderProgressTab();
             if (!document.getElementById('tabSystem').classList.contains('hidden')) renderSystemAdminTab();
+            if (!document.getElementById('tabAdminRequests').classList.contains('hidden')) renderAdminRequestsTab();
+            updateAdminRequestsBadge();
             lucide.createIcons();
         }
 
@@ -4897,6 +5260,12 @@
             document.getElementById('progEditId').value = '';
             document.getElementById('progInitialDoneWrap').classList.remove('hidden');
             document.getElementById('progInitDoneInput').value = '0';
+            const projectInput = document.getElementById('progProjectInput');
+            if (projectInput && selectedConstructionProject) {
+                projectInput.value = selectedConstructionProject;
+                projectInput.readOnly = true;
+                projectInput.classList.add('opacity-70');
+            }
             document.getElementById('progressItemModal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -4910,6 +5279,8 @@
             document.getElementById('progNameInput').value = item.name || '';
             document.getElementById('progAssigneeInput').value = item.assignee || '';
             document.getElementById('progProjectInput').value = item.project || '';
+            document.getElementById('progProjectInput').readOnly = false;
+            document.getElementById('progProjectInput').classList.remove('opacity-70');
             document.getElementById('progDeadlineInput').value = item.deadline || '';
             document.getElementById('progPlanQtyInput').value = item.planQty ?? '';
             document.getElementById('progUnitInput').value = item.unit || '';
@@ -5056,6 +5427,54 @@
             showToast('Đã xóa hạng mục tiến độ thi công.', 'info');
         }
 
+        let selectedConstructionProject = '';
+
+        // Dữ liệu cũ lưu tên từng công trình (Hòa Quý, Symphony, APC...),
+        // không gắn nhãn thành phố. Mặc định xem dữ liệu cũ là Đà Nẵng;
+        // chỉ tách sang Phú Quốc khi tên dự án/hạng mục nhận diện rõ Phú Quốc.
+        function isPhuQuocProgressItem(item) {
+            const text = `${item?.project || ''} ${item?.name || ''}`
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            return text.includes('phu quoc') || text.includes('phuquoc');
+        }
+
+        function selectConstructionProject(project) {
+            if (!isSystemAdmin() || !['Đà Nẵng', 'Phú Quốc'].includes(project)) return;
+            // Yêu cầu mật khẩu riêng trước khi mở báo cáo tiến độ Phú Quốc.
+            // Mật khẩu mặc định: plg
+            if (project === 'Phú Quốc') {
+                const enteredPassword = window.prompt('Dự án Phú Quốc được bảo vệ bằng mật khẩu.\nVui lòng nhập mật khẩu để xem tiến độ thi công:');
+                if (enteredPassword === null) return;
+                if (enteredPassword.trim() !== 'plg') {
+                    window.alert('Mật khẩu không đúng. Bạn chưa được phép xem tiến độ thi công Phú Quốc.');
+                    return;
+                }
+            }
+            selectedConstructionProject = project;
+            const search = document.getElementById('progressSearchInput');
+            if (search) search.value = '';
+            const status = document.getElementById('progressStatusFilter');
+            if (status) status.value = 'all';
+            const projectLabel = document.getElementById('progressSelectedProjectLabel');
+            if (projectLabel) projectLabel.textContent = project;
+            const chooser = document.getElementById('progressProjectChooser');
+            const report = document.getElementById('progressReportContent');
+            if (chooser) chooser.classList.add('hidden');
+            if (report) report.classList.remove('hidden');
+            renderProgressTab();
+            lucide.createIcons();
+        }
+
+        function backToConstructionProjects() {
+            if (!isSystemAdmin()) return;
+            selectedConstructionProject = '';
+            const chooser = document.getElementById('progressProjectChooser');
+            const report = document.getElementById('progressReportContent');
+            if (report) report.classList.add('hidden');
+            if (chooser) chooser.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
         function renderProgressTab() {
             const activeUser = getActiveUser();
             const role = activeUser?.role;
@@ -5063,6 +5482,25 @@
 
             const canEdit = isSystemAdmin();
             const isSup = role === 'supervisor';
+            const projectChooser = document.getElementById('progressProjectChooser');
+            const reportContent = document.getElementById('progressReportContent');
+            if (canEdit && !selectedConstructionProject) {
+                if (projectChooser) projectChooser.classList.remove('hidden');
+                if (reportContent) reportContent.classList.add('hidden');
+                return;
+            }
+            if (canEdit) {
+                if (projectChooser) projectChooser.classList.add('hidden');
+                if (reportContent) reportContent.classList.remove('hidden');
+                const selectedLabel = document.getElementById('progressSelectedProjectLabel');
+                if (selectedLabel) selectedLabel.textContent = selectedConstructionProject;
+            } else if (reportContent) {
+                reportContent.classList.remove('hidden');
+            }
+            const projectToolbar = document.getElementById('progressProjectToolbar');
+            if (projectToolbar) projectToolbar.classList.toggle('hidden', !canEdit);
+            const changeProjectBtn = document.getElementById('btnChangeProgressProject');
+            if (changeProjectBtn) changeProjectBtn.classList.toggle('hidden', !canEdit);
             const addBtn = document.getElementById('btnAddProgressItem');
             if (addBtn) addBtn.classList.toggle('hidden', !canEdit);
 
@@ -5098,17 +5536,31 @@
             if (projSel) {
                 const curProj = projSel.value || 'all';
                 const projects = Array.from(new Set(items.map(i => (i.project || '').trim()).filter(Boolean)));
-                projSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-                projSel.value = projects.includes(curProj) ? curProj : 'all';
+                if (canEdit) {
+                    projSel.innerHTML = `<option value="${escapeHtml(selectedConstructionProject)}">${escapeHtml(selectedConstructionProject)}</option>`;
+                    projSel.value = selectedConstructionProject;
+                    const filterWrap = projSel.parentElement;
+                    if (filterWrap) filterWrap.classList.add('hidden');
+                } else {
+                    projSel.innerHTML = '<option value="all">Tất cả dự án</option>' + projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+                    projSel.value = projects.includes(curProj) ? curProj : 'all';
+                    const filterWrap = projSel.parentElement;
+                    if (filterWrap) filterWrap.classList.remove('hidden');
+                }
             }
 
-            const projFilter = projSel?.value || 'all';
+            const projFilter = canEdit ? selectedConstructionProject : (projSel?.value || 'all');
             const statusFilter = document.getElementById('progressStatusFilter')?.value || 'all';
             const searchQ = (document.getElementById('progressSearchInput')?.value || '').trim().toLowerCase();
 
             const filtered = items.filter(it => {
                 const m = calcProgressMetrics(it);
-                if (projFilter !== 'all' && (it.project || '').trim() !== projFilter) return false;
+                if (projFilter !== 'all') {
+                    if (canEdit) {
+                        const isPhuQuoc = isPhuQuocProgressItem(it);
+                        if (projFilter === 'Phú Quốc' ? !isPhuQuoc : isPhuQuoc) return false;
+                    } else if ((it.project || '').trim() !== projFilter) return false;
+                }
                 if (statusFilter === 'completed' && m.rawPct < 100) return false;
                 if (statusFilter === 'in_progress' && m.rawPct >= 100) return false;
                 if (statusFilter === 'overdue' && !m.isOverdue) return false;
@@ -5574,7 +6026,12 @@
                 showToast('Không tải được thư viện Excel. Vui lòng kiểm tra kết nối mạng.', 'error');
                 return;
             }
-            const items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+            let items = Array.isArray(state.constructionProgress) ? state.constructionProgress : [];
+            if (isSystemAdmin() && selectedConstructionProject) {
+                items = items.filter(it => selectedConstructionProject === 'Phú Quốc'
+                    ? isPhuQuocProgressItem(it)
+                    : !isPhuQuocProgressItem(it));
+            }
             if (!items.length) {
                 showToast('Chưa có dữ liệu tiến độ thi công để xuất báo cáo.', 'warning');
                 return;
@@ -5688,11 +6145,19 @@
                     showToast('Vui lòng chọn Ngày trên lịch và bấm chọn Xe + Khung giờ ở bảng chống trùng!', 'error');
                     scrollToMatrix(); return;
                 }
+                const chosenVehicle = state.vehicles.find(x => x.id === vehicleId);
+                if (chosenVehicle && !isVehicleReady(chosenVehicle)) {
+                    state.selection = { vehicleId: '', slots: [] };
+                    syncSelectionToFormUI();
+                    renderDailyTimeGrid();
+                    showToast(`${chosenVehicle.name} hiện không sẵn sàng điều động. Vui lòng chọn xe khác.`, 'error');
+                    scrollToMatrix(); return;
+                }
                 if (isCustomerBookingView() && (isBookingDateInPast(dateStr) || slots.some(i => isSlotAlreadyStarted(dateStr, TIME_SLOTS[i])))) {
                     state.selection = { vehicleId: '', slots: [] };
                     syncSelectionToFormUI();
                     renderDailyTimeGrid();
-                    showToast('Thời gian đã chọn không còn hợp lệ. Hệ thống chỉ nhận đăng ký từ thời điểm hiện tại trở đi.', 'error');
+                    showToast('Thời gian đã chọn không còn hợp lệ. Vui lòng chọn lại ngày và khung giờ.', 'error');
                     scrollToMatrix(); return;
                 }
                 if (!bookingReviewConfirmed) {
@@ -5727,6 +6192,7 @@
                         isExternalCustomer: getActiveUser()?.role === 'external_customer',
                         externalSessionId: getActiveUser()?.role === 'external_customer' ? getActiveUser().id : '',
                         createdByRole: getActiveUser()?.role || '',
+                        isRetroactive: isBookingDateReallyPast(dateStr) || slots.some(i => isSlotReallyStarted(dateStr, TIME_SLOTS[i])),
                         createdAt: new Date().toISOString(), rejectReason: ''
                     };
                     state.bookings.push(newBooking);
@@ -5891,7 +6357,8 @@
                 const id = state.activeSupervisorCancelId;
                 const b = state.bookings.find(x => x.id === id);
                 const user = getActiveUser();
-                if (!b || b.status !== 'pending' || !isOwnSupervisorBooking(b, user)) {
+                const adminOwnCancel = canAdminCancelOwnRequest(b);
+                if (!b || (!adminOwnCancel && (b.status !== 'pending' || !isOwnSupervisorBooking(b, user)))) {
                     showToast('Không thể hủy phiếu này (có thể phiếu đã được duyệt hoặc không thuộc quyền của bạn).', 'error');
                     closeSupervisorCancelModal();
                     return;
@@ -5903,9 +6370,9 @@
                 }
                 b.status = 'cancelled';
                 b.cancelledAt = new Date().toISOString();
-                b.cancelledBy = user.name || 'Khách hàng';
+                b.cancelledBy = user.name || (adminOwnCancel ? 'Admin' : 'Khách hàng');
                 b.cancelReason = reason;
-                addAuditLog('Khách hàng hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
+                addAuditLog(adminOwnCancel ? 'Admin hủy yêu cầu do Admin tạo' : 'Khách hàng hủy yêu cầu', `${b.dispatchCode || b.id} • ${reason}`);
                 closeSupervisorCancelModal();
                 closeDetailModal();
                 renderAll();
