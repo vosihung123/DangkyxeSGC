@@ -441,7 +441,11 @@
                     </button>
 
                     <!-- Trạng thái Trưởng phòng (giống nút Đăng nhập trên header SPA) -->
-                    <button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
+                    <button type="button" id="notifBtn" onclick="toggleNotifPanel()" title="Thông báo" aria-label="Thông báo" class="hidden relative p-2 rounded-lg bg-white/12 hover:bg-white/20 text-white">
+<i data-lucide="bell" class="w-4 h-4 text-[#F5C542]"></i>
+<span id="notifCount" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F5C542] text-[#7F0F1B] text-[10px] font-extrabold flex items-center justify-center"></span>
+</button>
+<button type="button" id="headerAdminStatusBtn" onclick="logoutCurrentUser()"
                         class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/12 text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer">
                         <i data-lucide="user-check" class="w-4 h-4 text-[#F5C542]"></i>
                         <span id="headerAdminStatusText" class="hidden sm:inline">Đăng xuất</span>
@@ -1524,7 +1528,17 @@
     <!-- ========================================================= -->
     <!-- MODAL: XÁC NHẬN HOÀN THÀNH & ĐÁNH GIÁ CHUYẾN XE          -->
     <!-- ========================================================= -->
-    <div id="tripRatingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="notifPanel" class="hidden fixed right-2 sm:right-6 z-[45] w-[min(380px,calc(100vw-16px))] max-h-[70vh] overflow-y-auto bg-white text-slate-800 border border-slate-200 rounded-2xl shadow-2xl" style="top:calc(env(safe-area-inset-top,0px) + 96px)">
+<div class="sticky top-0 bg-white border-b border-slate-200 px-4 py-3 flex justify-between items-center"><b class="text-sm">Thông báo</b><button type="button" onclick="markAllNotifRead()" class="text-xs font-bold text-[#9E1422]">Đánh dấu đã đọc</button></div>
+<div id="notifList"></div></div>
+<div id="confirmPopup" class="hidden fixed inset-0 z-[45] bg-slate-950/60 flex items-center justify-center p-4">
+<div role="dialog" aria-modal="true" class="bg-white text-slate-800 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto p-5 shadow-2xl border-t-4 border-[#9E1422]">
+<h3 class="font-extrabold text-base">Chuyến xe đã kết thúc, vui lòng xác nhận</h3>
+<p class="text-xs text-slate-600 mt-1">Bạn cần xác nhận hoàn thành trước khi đăng ký chuyến mới.</p>
+<div id="confirmPopupList" class="mt-3 space-y-2"></div>
+<button type="button" onclick="document.getElementById('confirmPopup').classList.add('hidden')" class="mt-3 w-full py-2 text-xs font-bold text-slate-500">Để sau</button></div></div>
+<button type="button" id="confirmFab" onclick="showConfirmPopup()" class="hidden fixed left-4 z-30 px-4 py-3 rounded-full bg-[#9E1422] text-white text-xs font-bold shadow-xl" style="bottom:calc(env(safe-area-inset-bottom,0px) + 16px)"></button>
+<div id="tripRatingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#E5E7EB] overflow-hidden animate-fade-up">
             <div class="px-5 py-4 bg-emerald-700 text-white flex items-center justify-between">
                 <h3 class="font-display font-extrabold text-base">Xác nhận hoàn thành chuyến xe</h3>
@@ -2269,9 +2283,101 @@
             Notification.requestPermission().catch(() => {});
         }
 
+
+        // ----- Trung tâm thông báo (suy ra từ phiếu, đồng bộ theo Firebase) -----
+        let confirmSeenKey = '';
+        function isOwnCustomerBooking(b, user) {
+            if (!b || !user) return false;
+            if (user.role === 'supervisor') return isOwnSupervisorBooking(b, user);
+            return user.role === 'external_customer' && Boolean(b.externalSessionId && b.externalSessionId === user.id);
+        }
+        function getUnconfirmedTrips(user = getActiveUser()) {
+            return state.bookings.filter(b => b && b.status === 'approved' && isOwnCustomerBooking(b, user) && isTripTimeFinished(b));
+        }
+        function getTripStartTime(b) {
+            const idx = (b.slots || []).map(x => Number(typeof x === 'object' && x ? x.index : x)).filter(Number.isFinite);
+            const slot = idx.length ? TIME_SLOTS[Math.min(...idx)] : null;
+            return slot ? new Date(`${b.date}T${slot.start}:00`).getTime() : NaN;
+        }
+        function getTripEndTime(b) {
+            const idx = (b.slots || []).map(x => Number(typeof x === 'object' && x ? x.index : x)).filter(Number.isFinite);
+            const slot = idx.length ? TIME_SLOTS[Math.max(...idx)] : null;
+            return slot ? new Date(`${b.date}T${slot.end}:00`).getTime() : NaN;
+        }
+        function buildNotifications(user) {
+            const list = [], now = Date.now(), role = user.role;
+            const isCustomer = role === 'supervisor' || role === 'external_customer';
+            const isBoss = ['manager', 'admin', 'system_admin'].includes(role);
+            state.bookings.forEach(b => {
+                if (!b || (isCustomer && !isOwnCustomerBooking(b, user))) return;
+                const who = b.requester || 'Khách hàng';
+                const car = (getVehicleById(b.vehicleId) || {}).name || 'Phương tiện';
+                const desc = `${b.dispatchCode || ''} • ${car} • ${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)}`;
+                const add = (type, at, title, extra) => {
+                    const t = typeof at === 'number' ? at : Date.parse(at);
+                    if (t && t <= now) list.push({ key: `${type}-${b.id}`, type, id: b.id, at: t, title, text: extra ? `${desc}. ${extra}` : desc });
+                };
+                const running = b.status === 'approved' || b.status === 'completed';
+                if (isCustomer) {
+                    if (b.status === 'pending') add('sent', b.createdAt, 'Đã gửi yêu cầu, đang chờ duyệt');
+                    if (running) add('ok', b.approvedAt, 'Yêu cầu đã được duyệt');
+                    if (b.status === 'rejected') add('no', b.rejectedAt, 'Yêu cầu bị từ chối', b.rejectReason ? 'Lý do: ' + b.rejectReason : '');
+                    if (running) add('start', getTripStartTime(b), 'Chuyến xe đã bắt đầu');
+                    if (b.status === 'approved') add('end', getTripEndTime(b), 'Cần xác nhận hoàn thành chuyến');
+                    if (b.status === 'completed') add('done', b.completedAt, 'Chuyến xe đã hoàn thành');
+                } else if (isBoss) {
+                    if (b.status === 'pending') add('new', b.createdAt, `Yêu cầu chờ duyệt từ ${who}`);
+                    if (b.status === 'cancelled') add('cancel', b.cancelledAt, `${who} đã hủy yêu cầu`, b.cancelReason || '');
+                    if (b.status === 'approved') add('end', getTripEndTime(b), `Chờ ${who} xác nhận hoàn thành`);
+                    if (b.status === 'completed') add('done', b.completedAt, `${who}: chuyến đã hoàn thành`, b.completionRating ? `Đánh giá ${b.completionRating}/10` : '');
+                } else if (role === 'driver') {
+                    if (running) add('ok', b.approvedAt, 'Có chuyến mới được duyệt', b.driverNote || '');
+                    if (running) add('start', getTripStartTime(b), 'Chuyến xe đến giờ chạy');
+                    if (b.status === 'cancelled' && b.approvedAt) add('cancel', b.cancelledAt, 'Chuyến đã bị hủy');
+                }
+            });
+            const since = now - 14 * 86400000;
+            return list.filter(n => n.at >= since || (n.type === 'new') || (n.type === 'end')).sort((a, b) => b.at - a.at).slice(0, 50);
+        }
+        function notifStoreKey() { const u = getActiveUser() || {}; return `sgc-notif-read-${u.role}-${u.id || ''}`; }
+        function getReadNotifs() { try { return new Set(JSON.parse(localStorage.getItem(notifStoreKey()) || '[]')); } catch (e) { return new Set(); } }
+        function saveReadNotifs(set) { try { localStorage.setItem(notifStoreKey(), JSON.stringify([...set].slice(-300))); } catch (e) {} }
+        function toggleNotifPanel() { document.getElementById('notifPanel').classList.toggle('hidden'); refreshNotifications(); }
+        function markAllNotifRead() { const u = getActiveUser(); if (!u) return; const r = getReadNotifs(); buildNotifications(u).forEach(n => r.add(n.key)); saveReadNotifs(r); refreshNotifications(); }
+        function openNotification(key) {
+            const u = getActiveUser(); if (!u) return;
+            const n = buildNotifications(u).find(x => x.key === key); if (!n) return;
+            const r = getReadNotifs(); r.add(key); saveReadNotifs(r);
+            document.getElementById('notifPanel').classList.add('hidden');
+            if (n.type === 'end' && isOwnCustomerBooking(state.bookings.find(b => b.id === n.id), u)) openTripRatingModal(n.id);
+            else if (n.type === 'new' && u.role !== 'system_admin') switchMainTab('approve');
+            else openDetailModal(n.id);
+            refreshNotifications();
+        }
+        function showConfirmPopup() { confirmSeenKey = ''; refreshNotifications(); }
+        function refreshNotifications() {
+            const u = getActiveUser();
+            const el = id => document.getElementById(id);
+            el('notifBtn').classList.toggle('hidden', !u);
+            const pending = u ? getUnconfirmedTrips(u) : [];
+            el('confirmFab').classList.toggle('hidden', !pending.length);
+            el('confirmFab').textContent = `Xác nhận hoàn thành (${pending.length})`;
+            if (!pending.length) { el('confirmPopup').classList.add('hidden'); confirmSeenKey = ''; }
+            if (!u) { el('notifPanel').classList.add('hidden'); return; }
+            const read = getReadNotifs(), list = buildNotifications(u);
+            const unread = list.filter(n => !read.has(n.key)).length;
+            el('notifCount').textContent = unread > 9 ? '9+' : unread;
+            el('notifCount').classList.toggle('hidden', !unread);
+            el('notifList').innerHTML = list.length ? list.map(n => `<button type="button" onclick="openNotification('${escapeHtml(n.key)}')" class="w-full text-left px-4 py-3 border-b border-slate-100 ${read.has(n.key) ? '' : 'bg-amber-50'}"><span class="block text-xs font-bold">${escapeHtml(n.title)}</span><span class="block text-[11px] text-slate-600 mt-0.5">${escapeHtml(n.text)}</span><span class="block text-[10px] text-slate-400 mt-0.5">${new Date(n.at).toLocaleString('vi-VN')}</span></button>`).join('') : '<p class="p-5 text-xs text-slate-500">Chưa có thông báo nào.</p>';
+            const key = pending.map(b => b.id).join();
+            if (pending.length) el('confirmPopupList').innerHTML = pending.map(b => `<div class="border border-slate-200 rounded-xl p-3"><p class="text-xs font-bold">${escapeHtml(b.dispatchCode || '')} • ${escapeHtml((getVehicleById(b.vehicleId) || {}).name || '')}</p><p class="text-[11px] text-slate-600">${formatDisplayDate(b.date)} • ${getSlotRangeText(b.slots)} • ${escapeHtml(b.project || '')}</p><button type="button" onclick="document.getElementById('confirmPopup').classList.add('hidden'); openTripRatingModal('${escapeHtml(b.id)}')" class="mt-2 w-full py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold">Xác nhận hoàn thành</button></div>`).join('');
+            if (pending.length && key !== confirmSeenKey) { confirmSeenKey = key; el('confirmPopup').classList.remove('hidden'); }
+        }
+
         // Nhắc người đăng ký đánh giá ngay sau khi khung giờ chuyến xe kết thúc.
         // Mỗi chuyến chỉ phát một thông báo cho mỗi tài khoản/trình duyệt để tránh làm phiền.
         function checkRequesterTripEndReminders() {
+            refreshNotifications();
             const user = getActiveUser();
             if (!user || !['supervisor', 'external_customer'].includes(user.role)) return;
             const ownedTrips = state.bookings.filter(b => {
@@ -3685,7 +3791,7 @@ function getSlotRangeText(slots) {
             showToast(user.role === 'system_admin' ? 'Đăng nhập Admin thành công.' : user.role === 'manager' ? 'Đăng nhập Quản lý phê duyệt thành công.' : user.role === 'supervisor' ? 'Xin chào ' + user.name + '.' : user.role === 'external_customer' ? 'Chào mừng Quý khách hàng! Vui lòng chọn ngày, khung giờ và điền thông tin đăng ký.' : 'Đang ở chế độ xem lịch dành cho tài xế.', 'success');
         }
         function enterDriverView() { finishAccess({ id: 'driver', role: 'driver', name: 'Tài xế' }); }
-        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); }
+        function logoutCurrentUser() { sessionStorage.removeItem(SESSION_USER_KEY); sessionStorage.removeItem(SESSION_ADMIN_KEY); updateTopGreetingBanner(null); document.getElementById('accessGate').classList.remove('hidden'); backToAccessRoles(); document.getElementById('headerAdminStatusText').textContent = 'Đăng nhập'; applyRoleAccess(); switchMainTab('calendar'); refreshNotifications(); }
         function applyRoleAccess() {
             const u = getActiveUser(), role = u?.role,
             _g = updateTopGreetingBanner(u), admin = role === 'admin' || role === 'manager' || role === 'system_admin', systemAdmin = role === 'system_admin', driver = role === 'driver', isExt = role === 'external_customer';
@@ -3987,6 +4093,7 @@ function openRejectModal(id) {
         }
 
         async function deleteOwnApprovedBooking(id) {
+            if (getUnconfirmedTrips().some(b => b.id === id)) { showToast('Chuyến đã kết thúc, vui lòng xác nhận hoàn thành thay vì xóa.', 'error'); return; }
             const user = getActiveUser();
             const booking = state.bookings.find(item => item.id === id);
             if (!booking || booking.status !== 'approved' || !isOwnSupervisorBooking(booking, user)) {
@@ -4070,7 +4177,7 @@ function openRejectModal(id) {
         function openTripRatingModal(bookingId) {
             const b = state.bookings.find(x => x.id === bookingId);
             const user = getActiveUser();
-            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b)) {
+            if (!b || b.status !== 'approved' || !isOwnCustomerBooking(b, user) || !isTripTimeFinished(b)) {
                 showToast('Chỉ người đăng ký mới được xác nhận sau khi chuyến xe đã kết thúc theo lịch.', 'error');
                 return;
             }
@@ -4118,7 +4225,7 @@ function openRejectModal(id) {
                 showToast(saved ? `Admin đã xác nhận hoàn thành chuyến ${b.dispatchCode || ''} và ghi nhận ${score}/10.` : 'Đã ghi nhận tại phiên hiện tại; đồng bộ Firebase chưa thành công.', saved ? 'success' : 'warning');
                 return;
             }
-            if (!b || b.status !== 'approved' || !isOwnSupervisorBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
+            if (!b || b.status !== 'approved' || !isOwnCustomerBooking(b, user) || !isTripTimeFinished(b) || !Number.isInteger(score) || score < 1 || score > 10) {
                 showToast('Không thể hoàn thành chuyến. Vui lòng kiểm tra quyền và điểm đánh giá.', 'error');
                 return;
             }
@@ -5133,6 +5240,7 @@ function openRejectModal(id) {
         }
 
         function renderAll() {
+            refreshNotifications();
             populateVehicleDropdowns();
             updateHeroStats();
             renderMonthlyCalendar();
@@ -6077,6 +6185,12 @@ function openRejectModal(id) {
                     renderDailyTimeGrid();
                     showToast('Thời gian đã chọn không còn hợp lệ. Vui lòng chọn lại ngày và khung giờ.', 'error');
                     scrollToMatrix(); return;
+                }
+                if (getUnconfirmedTrips().length) {
+                    bookingReviewConfirmed = false;
+                    showToast('Bạn còn chuyến chưa xác nhận hoàn thành. Hãy xác nhận trước khi đăng ký chuyến mới.', 'error');
+                    showConfirmPopup();
+                    return;
                 }
                 if (!bookingReviewConfirmed) {
                     openBookingReview();
